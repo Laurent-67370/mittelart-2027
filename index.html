@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mittel’art 2027</title>
-<meta name="claude:search" content="Site de l’exposition Mittel’art 2027, 15e édition, à Mittelhausbergen : dates, horaires, vernissage, liste des 25 artistes à filtrer par discipline, adresse et affiche. Page rouge profond construite autour du tableau de l’affiche.">
+<meta name="claude:search" content="Site de l’exposition Mittel’art 2027, 15e édition, à Mittelhausbergen : dates, horaires, vernissage, cartes à retourner des 25 artistes, à filtrer par discipline, adresse et affiche. Page rouge profond construite autour du tableau de l’affiche.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Mittel’art 2027, 15e exposition de peintures et sculptures à Mittelhausbergen. 25 artistes réunis les 6 et 7 mars 2027. Entrée libre.">
 <meta name="theme-color" content="#5e0f12">
@@ -81,13 +81,29 @@ h3{margin:0;font-size:clamp(24px,2.4vw,32px);font-weight:800;font-stretch:112%;l
 .filtres button{min-height:44px;padding:8px 16px;font:inherit;font-size:16px;font-weight:600;background:none;color:#fff;border:2px solid #fff;cursor:pointer}
 .filtres button:hover{background:var(--rouge)}
 .filtres button[aria-pressed=true]{background:#fff;color:var(--encre)}
-#liste{columns:3 300px;column-gap:clamp(24px,4vw,56px)}
-#liste li{break-inside:avoid;padding:11px 0 12px;border-top:1px solid #ffffff73}
-#liste b{display:block;font-size:clamp(21px,1.9vw,26px);font-weight:800;font-stretch:108%;line-height:1.15}
-#liste span{font-size:16px}
-#liste a{display:block;width:fit-content;max-width:100%;padding:6px 0;font-size:16px;overflow-wrap:anywhere;text-underline-offset:4px;text-decoration-thickness:1px}
-#liste a:hover{text-decoration-thickness:3px}
+.tete p{margin-top:12px}
+#liste{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
 #liste li[hidden]{display:none}
+.carte{position:relative;height:290px;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+#liste li{perspective:1100px}
+.carte.tourne{transform:rotateY(180deg)}
+.recto,.verso{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:18px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
+.recto{width:100%;font:inherit;text-align:left;border:0;cursor:pointer;background:var(--f);color:var(--t)}
+.recto i{font-style:normal;font-weight:900;font-stretch:125%;font-size:clamp(68px,6.6vw,96px);line-height:.9;letter-spacing:-.04em;margin:0 0 auto -4px;color:var(--i)}
+.carte b{font-size:20px;font-weight:800;font-stretch:106%;line-height:1.15}
+.recto span{margin-top:5px;font-size:15px;line-height:1.3}
+.carte:hover .recto i{transform:translateY(-4px)}.recto i{transition:transform .25s}
+.verso{transform:rotateY(180deg);background:#fff;color:var(--encre);cursor:pointer}
+.verso b{margin-bottom:8px}
+.verso a{display:flex;flex-wrap:wrap;align-items:center;min-height:44px;font-size:16px;line-height:1.25;font-weight:600;text-underline-offset:4px;overflow-wrap:anywhere;display:block;padding:9px 0}
+.verso p{font-size:16px;line-height:1.4}
+.retour{margin-top:auto;min-height:44px;padding:0;font:inherit;font-size:15px;background:none;border:0;color:var(--vif);font-weight:700;cursor:pointer}
+.verso :focus-visible{outline-color:var(--vif)}
+.c0{--f:var(--nuit);--t:#fff;--i:var(--jaune)}
+.c1{--f:var(--jaune);--t:var(--encre);--i:var(--vif)}
+.c2{--f:#176fc1;--t:#fff;--i:#fff}
+.c3{--f:#f0a37c;--t:var(--encre);--i:var(--rouge)}
+.c4{--f:var(--rouge);--t:#fff;--i:#f0a37c}
 
 .prog{background:var(--nuit)}
 .jours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px);margin-top:44px}
@@ -139,7 +155,9 @@ footer img{width:92px}
 footer p{flex:1 1 280px}
 footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 
+@media(max-width:1100px){#liste{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:820px){
+ #liste{grid-template-columns:repeat(3,minmax(0,1fr))}
  .hero{display:flex;flex-direction:column;min-height:0}
  .hero picture{order:-1;height:min(54svh,118vw);width:100%}
  .hero picture img{object-position:50% 14%}
@@ -151,6 +169,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
  .edi img{height:auto}
 }
 @media(max-width:600px){
+ #liste{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .carte{height:264px}.recto,.verso{padding:14px}.carte b{font-size:18px;font-stretch:100%}
  header .w{gap:10px}nav{gap:14px}nav a{font-size:15px}header img{width:44px}
  .large{display:none!important}
  .duo,.jours,.verni{grid-template-columns:minmax(0,1fr)}
@@ -158,8 +178,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
  .hero .btn{flex:1 1 100%;justify-content:center}
  .part ul{gap:18px 28px}.part img{height:50px}
 }
-@media(max-width:374px){h2{font-size:26px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:374px){.recto i{font-size:56px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carte,.recto i{transition:none}}
 </style>
 </head>
 <body>
@@ -217,7 +237,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 <section class="art" id="artistes">
   <div class="w">
     <div class="tete">
-      <h2>Les artistes présents</h2>
+      <div><h2>Les artistes présents</h2><p>Touchez une carte pour la retourner et retrouver l’artiste en ligne.</p></div>
       <div class="filtres" role="group" aria-label="Filtrer par discipline">
         <button type="button" data-f="" aria-pressed="true">Tous</button>
         <button type="button" data-f="p" aria-pressed="false">Peinture</button>
@@ -226,33 +246,158 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
         <button type="button" data-f="f" aria-pressed="false">Photo</button>
       </div>
     </div>
-    <!-- Pour ajouter un lien à un artiste : <a href="https://…">texte du lien</a> à la suite des autres, avant </li> -->
+    <!-- Pour ajouter un lien à un artiste : <a href="https://…">texte du lien</a> dans son bloc « verso », à la place du <p> s’il y en a un -->
     <ul id="liste">
-      <li data-d="p s"><b>Daniel Jung</b><span>Peintures et sculptures</span><a href="https://www.facebook.com/DanielJungArtiste/" target="_blank" rel="noopener">Facebook</a></li>
-      <li data-d="f"><b>Jean-Jacques Helwig</b><span>Photoplasticien</span><a href="https://www.jjhelwig.fr/" target="_blank" rel="noopener">jjhelwig.fr</a></li>
-      <li data-d="p s"><b>Solange Kiessling</b><span>Peintures et sculptures</span><a href="mailto:solange.kiessling@free.fr">solange.kiessling@free.fr</a></li>
-      <li data-d="p"><b>Jocelyne Clerc</b><span>Peintures</span><a href="https://tableau-en-tete.com" target="_blank" rel="noopener">tableau-en-tete.com</a><a href="mailto:joceline.clerc@gmail.com">joceline.clerc@gmail.com</a></li>
-      <li data-d="v"><b>Claude Mato</b><span>Artiste verrier</span><a href="https://artistes-libres.fr/claude-mato/" target="_blank" rel="noopener">artistes-libres.fr/claude-mato</a><a href="mailto:claude.mato@wanadoo.fr">claude.mato@wanadoo.fr</a></li>
-      <li data-d="p"><b>Jaime Olivares</b><span>Peintures</span></li>
-      <li data-d="p"><b>Stefan Beiu</b><span>Peintures</span><a href="https://galerieaustrale.re/artistes/stefan-beiu-2/" target="_blank" rel="noopener">Galerie Australe</a><a href="https://dcscontemporary.com/stefan-beiu/" target="_blank" rel="noopener">DCS Contemporary</a><a href="https://www.instagram.com/beiu.stefan/" target="_blank" rel="noopener">Instagram</a></li>
-      <li data-d="s"><b>Anne Lombardi</b><span>Sculptures</span></li>
-      <li data-d="p"><b>Victor Grusevan</b><span>Peintures</span><a href="https://victorgrusevan.fr/" target="_blank" rel="noopener">victorgrusevan.fr</a></li>
-      <li data-d="p"><b>Henri Husser</b><span>Peintures</span><a href="https://www.facebook.com/share/17kfsiR16o/" target="_blank" rel="noopener">Facebook</a><a href="mailto:hehusser@estvideo.fr">hehusser@estvideo.fr</a></li>
-      <li data-d="p"><b>Brigitte Di Scala</b><span>Peintures</span><a href="https://www.riseart.com/artist/130939/brigitte-di-scala" target="_blank" rel="noopener">riseart.com/brigitte-di-scala</a></li>
-      <li data-d="p"><b>René Roth</b><span>Peintures</span><a href="https://artistes-libres.fr/rene-roth/" target="_blank" rel="noopener">artistes-libres.fr/rene-roth</a></li>
-      <li data-d="p"><b>Éliane Karakaya</b><span>Peintures</span><a href="https://karakaya.fr" target="_blank" rel="noopener">karakaya.fr</a><a href="mailto:eliane@karakaya.fr">eliane@karakaya.fr</a></li>
-      <li data-d="p"><b>Pierre Zanuttini</b><span>Peintures</span></li>
-      <li data-d="p"><b>Françoise Maillet</b><span>Peintures</span><a href="https://www.francoise-maillet.com/" target="_blank" rel="noopener">Site web</a><a href="https://www.francoise-maillet.com/collections" target="_blank" rel="noopener">Collections</a><a href="https://www.artmajeur.com/francoise-maillet" target="_blank" rel="noopener">Artmajeur</a></li>
-      <li data-d="s"><b>Paul Riethmuller</b><span>Sculptures</span><a href="https://www.facebook.com/Paul-Riethmuller-Sculpteur-100063540728560/" target="_blank" rel="noopener">Facebook</a></li>
-      <li data-d="p"><b>Peggy Nullans</b><span>Peintures</span><a href="https://mondialartacademia.com/user/peggy-nullans/" target="_blank" rel="noopener">Mondial Art Academia</a></li>
-      <li data-d="p"><b>Patrick Chaboud</b><span>Peintures</span><a href="https://www.aida-galerie.com/artists/patrick-chaboud" target="_blank" rel="noopener">aida-galerie.com/patrick-chaboud</a></li>
-      <li data-d="p"><b>Liliane Frattaroli</b><span>Peintures</span></li>
-      <li data-d="s"><b>Nicole Kopp</b><span>Sculptures</span><a href="https://www.aida-galerie.com" target="_blank" rel="noopener">aida-galerie.com</a></li>
-      <li data-d="p"><b>Claude Bernhart</b><span>Peintures</span></li>
-      <li data-d="p"><b>Jordane Desjardins</b><span>Peintures</span><a href="https://www.jordanedesjardins.com/" target="_blank" rel="noopener">jordanedesjardins.com</a><a href="mailto:contact@jordanedesjardins.com">contact@jordanedesjardins.com</a></li>
-      <li data-d="p"><b>Roland Perret</b><span>Peintures</span><a href="https://www.roland-perret.com/" target="_blank" rel="noopener">roland-perret.com</a><a href="mailto:contact@roland-perret.com">contact@roland-perret.com</a></li>
-      <li data-d="p"><b>Théo Sauer</b><span>Peintures</span></li>
-      <li data-d="p"><b>Sophie Gouvion</b><span>Peintures</span><a href="https://sophiegouvion.wixsite.com/sophiegouvion" target="_blank" rel="noopener">sophiegouvion.wixsite.com</a><a href="mailto:sophie.gouvion@gmail.com">sophie.gouvion@gmail.com</a></li>
+      <li data-d="p s">
+        <div class="carte c0">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">DJ</i><b>Daniel Jung</b><span>Peintures et sculptures</span></button>
+          <div class="verso" inert><b>Daniel Jung</b><a href="https://www.facebook.com/DanielJungArtiste/" target="_blank" rel="noopener">Facebook</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="f">
+        <div class="carte c1">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">JH</i><b>Jean-Jacques Helwig</b><span>Photoplasticien</span></button>
+          <div class="verso" inert><b>Jean-Jacques Helwig</b><a href="https://www.jjhelwig.fr/" target="_blank" rel="noopener">jjhelwig.<wbr>fr</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p s">
+        <div class="carte c2">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">SK</i><b>Solange Kiessling</b><span>Peintures et sculptures</span></button>
+          <div class="verso" inert><b>Solange Kiessling</b><a href="mailto:solange.kiessling@free.fr" title="solange.kiessling@free.fr">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c3">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">JC</i><b>Jocelyne Clerc</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Jocelyne Clerc</b><a href="https://tableau-en-tete.com" target="_blank" rel="noopener">tableau-en-tete.<wbr>com</a><a href="mailto:joceline.clerc@gmail.com" title="joceline.clerc@gmail.com">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="v">
+        <div class="carte c4">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">CM</i><b>Claude Mato</b><span>Artiste verrier</span></button>
+          <div class="verso" inert><b>Claude Mato</b><a href="https://artistes-libres.fr/claude-mato/" target="_blank" rel="noopener">artistes-libres.<wbr>fr</a><a href="mailto:claude.mato@wanadoo.fr" title="claude.mato@wanadoo.fr">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c2">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">JO</i><b>Jaime Olivares</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Jaime Olivares</b><p>À découvrir sur place, les 6 et 7 mars.</p><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c3">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">SB</i><b>Stefan Beiu</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Stefan Beiu</b><a href="https://galerieaustrale.re/artistes/stefan-beiu-2/" target="_blank" rel="noopener">Galerie Australe</a><a href="https://dcscontemporary.com/stefan-beiu/" target="_blank" rel="noopener">DCS Contemporary</a><a href="https://www.instagram.com/beiu.stefan/" target="_blank" rel="noopener">Instagram</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="s">
+        <div class="carte c4">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">AL</i><b>Anne Lombardi</b><span>Sculptures</span></button>
+          <div class="verso" inert><b>Anne Lombardi</b><p>À découvrir sur place, les 6 et 7 mars.</p><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c0">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">VG</i><b>Victor Grusevan</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Victor Grusevan</b><a href="https://victorgrusevan.fr/" target="_blank" rel="noopener">victorgrusevan.<wbr>fr</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c1">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">HH</i><b>Henri Husser</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Henri Husser</b><a href="https://www.facebook.com/share/17kfsiR16o/" target="_blank" rel="noopener">Facebook</a><a href="mailto:hehusser@estvideo.fr" title="hehusser@estvideo.fr">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c4">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">BD</i><b>Brigitte Di Scala</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Brigitte Di Scala</b><a href="https://www.riseart.com/artist/130939/brigitte-di-scala" target="_blank" rel="noopener">riseart.<wbr>com</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c0">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">RR</i><b>René Roth</b><span>Peintures</span></button>
+          <div class="verso" inert><b>René Roth</b><a href="https://artistes-libres.fr/rene-roth/" target="_blank" rel="noopener">artistes-libres.<wbr>fr</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c1">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">ÉK</i><b>Éliane Karakaya</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Éliane Karakaya</b><a href="https://karakaya.fr" target="_blank" rel="noopener">karakaya.<wbr>fr</a><a href="mailto:eliane@karakaya.fr" title="eliane@karakaya.fr">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c2">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">PZ</i><b>Pierre Zanuttini</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Pierre Zanuttini</b><p>À découvrir sur place, les 6 et 7 mars.</p><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c3">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">FM</i><b>Françoise Maillet</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Françoise Maillet</b><a href="https://www.francoise-maillet.com/" target="_blank" rel="noopener">Site web</a><a href="https://www.francoise-maillet.com/collections" target="_blank" rel="noopener">Collections</a><a href="https://www.artmajeur.com/francoise-maillet" target="_blank" rel="noopener">Artmajeur</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="s">
+        <div class="carte c1">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">PR</i><b>Paul Riethmuller</b><span>Sculptures</span></button>
+          <div class="verso" inert><b>Paul Riethmuller</b><a href="https://www.facebook.com/Paul-Riethmuller-Sculpteur-100063540728560/" target="_blank" rel="noopener">Facebook</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c2">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">PN</i><b>Peggy Nullans</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Peggy Nullans</b><a href="https://mondialartacademia.com/user/peggy-nullans/" target="_blank" rel="noopener">Mondial Art Academia</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c3">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">PC</i><b>Patrick Chaboud</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Patrick Chaboud</b><a href="https://www.aida-galerie.com/artists/patrick-chaboud" target="_blank" rel="noopener">aida-galerie.<wbr>com</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c4">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">LF</i><b>Liliane Frattaroli</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Liliane Frattaroli</b><p>À découvrir sur place, les 6 et 7 mars.</p><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="s">
+        <div class="carte c0">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">NK</i><b>Nicole Kopp</b><span>Sculptures</span></button>
+          <div class="verso" inert><b>Nicole Kopp</b><a href="https://www.aida-galerie.com" target="_blank" rel="noopener">aida-galerie.<wbr>com</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c3">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">CB</i><b>Claude Bernhart</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Claude Bernhart</b><p>À découvrir sur place, les 6 et 7 mars.</p><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c4">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">JD</i><b>Jordane Desjardins</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Jordane Desjardins</b><a href="https://www.jordanedesjardins.com/" target="_blank" rel="noopener">jordanedesjardins.<wbr>com</a><a href="mailto:contact@jordanedesjardins.com" title="contact@jordanedesjardins.com">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c0">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">RP</i><b>Roland Perret</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Roland Perret</b><a href="https://www.roland-perret.com/" target="_blank" rel="noopener">roland-perret.<wbr>com</a><a href="mailto:contact@roland-perret.com" title="contact@roland-perret.com">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c1">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">TS</i><b>Théo Sauer</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Théo Sauer</b><p>À découvrir sur place, les 6 et 7 mars.</p><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
+      <li data-d="p">
+        <div class="carte c2">
+          <button type="button" class="recto" aria-expanded="false"><i aria-hidden="true">SG</i><b>Sophie Gouvion</b><span>Peintures</span></button>
+          <div class="verso" inert><b>Sophie Gouvion</b><a href="https://sophiegouvion.wixsite.com/sophiegouvion" target="_blank" rel="noopener">sophiegouvion.<wbr>wixsite.<wbr>com</a><a href="mailto:sophie.gouvion@gmail.com" title="sophie.gouvion@gmail.com">E-mail</a><button type="button" class="retour">Retourner</button></div>
+        </div>
+      </li>
     </ul>
   </div>
 </section>
@@ -386,6 +531,13 @@ footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
     location.href='mailto:hehusser@estvideo.fr?subject='+encodeURIComponent('Livre d’or Mittel’art 2027')+'&body='+encodeURIComponent(corps);
     document.getElementById('suite').textContent='Si votre messagerie ne s’ouvre pas, écrivez directement à hehusser@estvideo.fr.';
   });
+  // Cartes des artistes : recto / verso
+  for(const c of document.querySelectorAll('.carte')){
+    const r=c.querySelector('.recto'),v=c.querySelector('.verso'),k=c.querySelector('.retour');
+    const tourner=o=>{c.classList.toggle('tourne',o);v.inert=!o;r.inert=o;r.setAttribute('aria-expanded',o)};
+    r.addEventListener('click',()=>{tourner(true);k.focus({preventScroll:true})});
+    v.addEventListener('click',e=>{if(!e.target.closest('a')){tourner(false);r.focus({preventScroll:true})}});
+  }
   // Compte à rebours en jours, à l’heure du visiteur
   const c=document.getElementById('compte'),n=new Date(),jour=new Date(n.getFullYear(),n.getMonth(),n.getDate());
   const j=Math.round((new Date(2027,2,6)-jour)/864e5);
