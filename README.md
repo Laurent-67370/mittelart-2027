@@ -11,4 +11,5 @@ Site statique : aucun serveur ni étape de construction, il suffit de déposer l
 ## Modifier
 
 - **Lien d’un artiste** : dans la liste `#liste`, ajouter `<a href="https://…">texte</a>` avant `</li>`.
-- **Adresse du site** : remplacer `https://lhusser.fr/mittelart-2027/` partout dans `index.html`, y compris sa forme encodée dans les liens WhatsApp et Facebook (`https%3A%2F%2Flhusser.fr%2Fmittelart-2027%2F`).
+- **Hébergement** : GitHub Pages, branche `main`, dossier racine. Chaque envoi sur `main` met le site à jour.
+- **Adresse du site** : remplacer `https://laurent-67370.github.io/mittelart-2027/` partout dans `index.html`, y compris sa forme encodée dans les liens WhatsApp et Facebook (`https%3A%2F%2Flaurent-67370.github.io%2Fmittelart-2027%2F`).
