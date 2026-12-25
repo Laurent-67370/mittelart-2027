@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mittelart//Expo 2027//FR
+BEGIN:VEVENT
+UID:mittelart-2027-samedi@lhusser.fr
+DTSTAMP:20261226T000000Z
+DTSTART:20270306T130000Z
+DTEND:20270306T180000Z
+SUMMARY:Mittel'art 2027 - exposition (vernissage à 18h30)
+LOCATION:Espace Sportif et Culturel\, rue des Jardins\, 67206 Mittelhausbergen
+END:VEVENT
+BEGIN:VEVENT
+UID:mittelart-2027-dimanche@lhusser.fr
+DTSTAMP:20261226T000000Z
+DTSTART:20270307T090000Z
+DTEND:20270307T180000Z
+SUMMARY:Mittel'art 2027 - exposition
+LOCATION:Espace Sportif et Culturel\, rue des Jardins\, 67206 Mittelhausbergen
+END:VEVENT
+END:VCALENDAR
