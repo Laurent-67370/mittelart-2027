@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://mittelart-2027.netlify.app/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=2027-8">
+<link rel="stylesheet" href="styles.css?v=2027-9">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -196,6 +196,18 @@
                         <div class="stat-label">Jours</div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="regard" id="tableau">
+        <div class="regard-texte">
+            <span class="section-badge">L’œuvre de l’affiche</span>
+            <h2 class="section-title">Regardez le tableau de près</h2>
+            <p>Approchez-vous comme devant la toile : la lumière des lampes, le tissu de la robe, les traits de pinceau du sol.</p>
+            <div class="regard-boutons">
+                <button type="button" data-visite="1">Suivre la visite guidée</button>
+                <button type="button" data-visite="0">Explorer librement</button>
             </div>
         </div>
     </section>
@@ -1201,6 +1213,19 @@
     </a>
 
 
-    <script src="script.js?v=2027-8"></script>
+    <dialog class="toile" id="toile" aria-label="Le tableau de l’affiche en grand">
+        <div class="toile-scene" id="toileScene"><img id="toileImage" width="2000" height="2828" alt="Tableau de l’affiche 2027 : un couple vu de dos sort d’une salle rouge éclairée de lampes jaunes ; il porte une valise, elle un chapeau noir et une robe à fleurs rouges." draggable="false"></div>
+        <p class="toile-attente" id="toileAttente">Le tableau arrive…</p>
+        <div class="toile-outils">
+            <button type="button" id="toilePlus" aria-label="Agrandir">+</button>
+            <button type="button" id="toileMoins" aria-label="Réduire">−</button>
+            <button type="button" id="toileFermer" aria-label="Fermer">×</button>
+        </div>
+        <div class="toile-legende" id="toileLegende">
+            <div role="status"><h3 id="toileTitre"></h3><p id="toileTexte"></p></div>
+            <div class="toile-pas"><button type="button" id="toileAvant">Précédent</button><span id="toileRang"></span><button type="button" id="toileApres">Suivant</button></div>
+        </div>
+    </dialog>
+    <script src="script.js?v=2027-9"></script>
 </body>
 </html>

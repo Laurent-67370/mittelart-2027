@@ -473,3 +473,137 @@ document.getElementById('voirCarte').addEventListener('click', () => {
     cadre.referrerPolicy = 'no-referrer-when-downgrade';
     document.getElementById('carte').replaceChildren(cadre);
 });
+
+// ========== ACCUEIL : lueur des lampes, posée au-dessus du tableau ==========
+{
+    // Position des lampes et taille de la lueur, en % du tableau
+    const lampes = [[44, 7, 26], [22.5, 7.5, 18], [13.5, 13, 12], [6, 16.5, 11]];
+    const zone = document.querySelector('.hero-art');
+    const toile = zone.querySelector('img');
+    const lueurs = lampes.map((_, i) => {
+        const l = document.createElement('i');
+        l.className = 'lueur';
+        l.style.animationDelay = `${1.4 + i * .5}s, ${2.6 + i * .9}s`;
+        l.style.animationDuration = `1.4s, ${5 + i * 1.3}s`;
+        zone.append(l);
+        return l;
+    });
+    const placer = () => {
+        const L = zone.clientWidth, H = zone.clientHeight, r = 2364 / 3343;
+        const l = Math.max(L, H * r), h = l / r;                       // même calcul que object-fit: cover
+        const [px, py] = getComputedStyle(toile).objectPosition.split(' ').map(parseFloat);
+        lampes.forEach(([x, y, t], i) => {
+            const d = l * t / 100;
+            lueurs[i].style.cssText += `;width:${d}px;height:${d}px;left:${(L - l) * px / 100 + l * x / 100 - d / 2}px;top:${(H - h) * py / 100 + h * y / 100 - d / 2}px`;
+        });
+    };
+    new ResizeObserver(placer).observe(zone);
+}
+
+// ========== LE TABLEAU EN GRAND : zoom et visite guidée ==========
+{
+    // x, y : centre du détail ; z : part de la largeur du tableau à montrer (en %)
+    const visite = [
+        { x: 50, y: 50, z: 100, titre: 'La scène', texte: 'Un couple élégant, vu de dos, s’éloigne bras dessus bras dessous. Nous ne verrons pas leurs visages : à chacun d’imaginer la suite.' },
+        { x: 26, y: 9, z: 52, titre: 'Les lampes', texte: 'Quatre lampes jaunes, de plus en plus petites. Elles suffisent à creuser la profondeur de la salle.' },
+        { x: 60, y: 20, z: 48, titre: 'Le chapeau noir', texte: 'Une grande forme noire, presque sans détail, posée sur le rouge le plus vif du tableau. L’œil y revient toujours.' },
+        { x: 61, y: 37, z: 42, titre: 'La robe', texte: 'Des taches rouges et violettes qui se fondent les unes dans les autres. De près, ce sont des touches de couleur ; de loin, un tissu à fleurs.' },
+        { x: 43, y: 54, z: 36, titre: 'Les deux bras', texte: 'Au centre du tableau, les bras se croisent. Un petit sac orange y accroche la lumière, au milieu des noirs.' },
+        { x: 14, y: 67, z: 44, titre: 'La valise', texte: 'Il part, ou il revient ? La valise est le seul indice, et le tableau ne donne pas la réponse.' },
+        { x: 24, y: 90, z: 56, titre: 'Le sol en damier', texte: 'Les carreaux penchent et entraînent toute la scène vers la gauche. On sent presque le pas des personnages.' },
+        { x: 9, y: 96, z: 30, titre: 'La signature', texte: 'Tout en bas à gauche, deux initiales au pinceau : HH.' }
+    ];
+    const $ = id => document.getElementById(id);
+    const boite = $('toile'), scene = $('toileScene'), image = $('toileImage'), legende = $('toileLegende');
+    const doigts = new Map();
+    let e = 1, x = 0, y = 0, rang = 0, guide = false, depart = null, dernierAppui = 0;
+
+    const base = () => Math.min(scene.clientWidth / image.width, hauteur() / image.height);
+    const hauteur = () => scene.clientHeight - (guide ? legende.offsetHeight : 0);
+    const borner = (v, taille, place) => taille <= place ? (place - taille) / 2 : Math.min(0, Math.max(place - taille, v));
+    function dessiner(doux) {
+        e = Math.min(Math.max(e, base()), Math.max(base() * 7, 2.2));
+        x = borner(x, image.width * e, scene.clientWidth);
+        const haut = guide && e > base() * 1.1 ? 74 : 0;                  // laisse les boutons au-dessus du détail
+        y = image.height * e <= hauteur() ? borner(y, image.height * e, hauteur()) : Math.min(haut, Math.max(hauteur() - image.height * e, y));
+        image.style.transition = doux ? 'transform 1.1s cubic-bezier(.4, 0, .2, 1)' : 'none';
+        image.style.transform = `translate(${x}px, ${y}px) scale(${e})`;
+    }
+    function zoomer(f, cx = scene.clientWidth / 2, cy = hauteur() / 2, doux) {
+        const n = Math.min(Math.max(e * f, base()), Math.max(base() * 7, 2.2));
+        x = cx - (cx - x) * n / e; y = cy - (cy - y) * n / e; e = n;
+        dessiner(doux);
+    }
+    function etape(n, doux = true) {
+        rang = n;
+        const v = visite[n];
+        $('toileTitre').textContent = v.titre;
+        $('toileTexte').textContent = v.texte;
+        $('toileRang').textContent = `${n + 1} / ${visite.length}`;
+        $('toileAvant').disabled = !n;
+        $('toileApres').textContent = n === visite.length - 1 ? 'Terminer' : 'Suivant';
+        e = v.z === 100 ? base() : Math.min(scene.clientWidth, hauteur() * 1.1) / (image.width * v.z / 100);
+        x = scene.clientWidth / 2 - image.width * e * v.x / 100;
+        y = hauteur() / 2 - image.height * e * v.y / 100;
+        dessiner(doux);
+    }
+    function ouvrir(g) {
+        guide = g;
+        legende.hidden = !g;
+        if (!image.src) {
+            image.addEventListener('load', () => { $('toileAttente').hidden = true; }, { once: true });
+            image.addEventListener('error', () => { $('toileAttente').textContent = 'Le tableau n’a pas pu être chargé.'; }, { once: true });
+            image.src = 'images/tableau-detail.webp';
+        }
+        boite.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        e = 0; dessiner();
+        if (g) etape(0, false);
+    }
+    boite.addEventListener('close', () => { document.documentElement.style.overflow = ''; doigts.clear(); });
+    document.querySelectorAll('[data-visite]').forEach(b => b.addEventListener('click', () => ouvrir(b.dataset.visite === '1')));
+    $('toileFermer').addEventListener('click', () => boite.close());
+    $('toilePlus').addEventListener('click', () => zoomer(1.6, undefined, undefined, true));
+    $('toileMoins').addEventListener('click', () => zoomer(1 / 1.6, undefined, undefined, true));
+    $('toileAvant').addEventListener('click', () => etape(rang - 1));
+    $('toileApres').addEventListener('click', () => rang < visite.length - 1 ? etape(rang + 1) : boite.close());
+    boite.addEventListener('keydown', ev => {
+        if (ev.key === '+' || ev.key === '=') zoomer(1.4, undefined, undefined, true);
+        else if (ev.key === '-') zoomer(1 / 1.4, undefined, undefined, true);
+        else if (guide && ev.key === 'ArrowRight' && rang < visite.length - 1) etape(rang + 1);
+        else if (guide && ev.key === 'ArrowLeft' && rang) etape(rang - 1);
+    });
+    scene.addEventListener('wheel', ev => { ev.preventDefault(); zoomer(Math.exp(-ev.deltaY * .0016), ev.clientX, ev.clientY); }, { passive: false });
+    scene.addEventListener('pointerdown', ev => {
+        scene.setPointerCapture(ev.pointerId);
+        doigts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+        depart = [ev.clientX, ev.clientY, performance.now()];
+    });
+    scene.addEventListener('pointermove', ev => {
+        const avant = doigts.get(ev.pointerId);
+        if (!avant) return;
+        const autre = [...doigts].find(([id]) => id !== ev.pointerId)?.[1];
+        doigts.set(ev.pointerId, [ev.clientX, ev.clientY]);
+        if (autre) {
+            const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+            x += (ev.clientX - avant[0]) / 2; y += (ev.clientY - avant[1]) / 2;
+            zoomer(d([ev.clientX, ev.clientY], autre) / d(avant, autre), (ev.clientX + autre[0]) / 2, (ev.clientY + autre[1]) / 2);
+        } else {
+            x += ev.clientX - avant[0]; y += ev.clientY - avant[1];
+            dessiner();
+        }
+    });
+    const lever = ev => {
+        const seul = doigts.size === 1;
+        doigts.delete(ev.pointerId);
+        if (ev.type !== 'pointerup' || !seul || !depart || Math.hypot(ev.clientX - depart[0], ev.clientY - depart[1]) > 12) return;
+        // Double appui : agrandir, puis revenir à l'ensemble
+        if (performance.now() - dernierAppui < 350) {
+            e > base() * 1.5 ? (e = 0, dessiner(true)) : zoomer(3, ev.clientX, ev.clientY, true);
+            dernierAppui = 0;
+        } else dernierAppui = performance.now();
+    };
+    scene.addEventListener('pointerup', lever);
+    scene.addEventListener('pointercancel', lever);
+    addEventListener('resize', () => { if (boite.open) guide ? etape(rang, false) : dessiner(); });
+}

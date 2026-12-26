@@ -17,6 +17,10 @@ Site statique : aucun serveur ni étape de construction, il suffit de déposer l
 - **Hébergement** : Netlify (adresse principale) et GitHub Pages (copie), depuis la branche `main`. Chaque envoi sur `main` met les deux à jour.
 - **Adresse du site** : remplacer `https://mittelart-2027.netlify.app/` partout dans `index.html`. Les liens de partage suivent automatiquement.
 
+## Tableau de l’affiche
+
+La visite guidée se règle dans `script.js`, liste `visite` : position du détail (`x`, `y`), largeur montrée (`z`), titre et texte. La position des lampes de l’accueil est dans la liste `lampes`. Images : `tableau.webp`, `tableau-petit.webp` et `tableau-detail.webp` (grand format, chargé à l’ouverture).
+
 ## Livre d’or
 
 Le formulaire utilise un petit service PHP hébergé à part, à l’adresse indiquée par `LIVRE_OR` dans `script.js`. Chaque message est validé par e-mail avant d’apparaître. Si le service ne répond pas, le formulaire prépare un e-mail à la place.

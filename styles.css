@@ -3061,6 +3061,52 @@ div.mobile-menu { background: linear-gradient(rgba(42, 8, 16, .72), rgba(42, 8, 
 .mentions { padding-top: 1.5rem; }
 body:has(.mentions-tete) .navbar { position: absolute; }
 
+/* Accueil : le tableau se révèle, puis les lampes s'allument */
+.hero-art img { animation: devoiler 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-art::after { content: ''; position: absolute; inset: 0; background: #2a0810; opacity: 0; animation: rideau 1.9s ease-out; pointer-events: none; }
+@keyframes devoiler { from { transform: scale(1.09); } to { transform: none; } }
+@keyframes rideau { from { opacity: 1; } to { opacity: 0; } }
+.lueur { position: absolute; border-radius: 50%; pointer-events: none; opacity: .75; background: radial-gradient(circle, rgba(255, 226, 120, .62) 0, rgba(255, 190, 70, .26) 34%, rgba(255, 170, 50, 0) 70%); animation: allumer 1.4s ease-out backwards, vaciller 6s ease-in-out infinite; }
+@keyframes allumer { from { opacity: 0; } }
+@keyframes vaciller { 0%, 100% { opacity: .75; } 18% { opacity: .5; } 26% { opacity: .82; } 47% { opacity: .62; } 63% { opacity: 1; } 71% { opacity: .7; } }
+
+/* Regarder le tableau */
+.regard { display: grid; align-items: center; min-height: 560px; padding: 5rem 2rem; color: #fff; background: linear-gradient(90deg, #2a0810 22%, rgba(42, 8, 16, .97) 35%, rgba(42, 8, 16, .5) 52%, rgba(42, 8, 16, 0) 72%), url(images/tableau.webp) 100% 24% / 66% auto no-repeat #2a0810; }
+.regard-texte { width: min(1400px, 100%); margin: 0 auto; }
+.regard-texte > * { max-width: 520px; }
+.regard .section-badge { color: #f4c542; background: rgba(244, 197, 66, .1); border-color: rgba(244, 197, 66, .5); }
+.regard .section-title { color: #fff; margin: .4rem 0 1rem; }
+.regard p { font-size: 1.12rem; color: rgba(255, 255, 255, .9); }
+.regard-boutons { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+.regard-boutons button { min-height: 52px; padding: .8rem 1.8rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .55); background: rgba(42, 8, 16, .45); color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; transition: transform .3s ease; }
+.regard-boutons button:first-child { background: #f4c542; border-color: #f4c542; color: #3a0b16; }
+.regard-boutons button:hover { transform: translateY(-2px); }
+
+.toile { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #170508; color: #fff; overflow: hidden; }
+.toile::backdrop { background: #170508; }
+.toile-scene { position: absolute; inset: 0; touch-action: none; cursor: grab; }
+.toile-scene:active { cursor: grabbing; }
+.toile-scene img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.toile-attente { position: absolute; inset: 45% 0 auto; text-align: center; pointer-events: none; }
+.toile-attente[hidden], .toile-legende[hidden] { display: none; }
+.toile-outils { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; }
+.toile-outils button { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .4); background: rgba(23, 5, 8, .78); color: #fff; font: 400 1.6rem/1 Outfit, sans-serif; cursor: pointer; }
+.toile-legende { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 3rem; padding: 1.3rem max(1.5rem, 6vw) calc(1.3rem + env(safe-area-inset-bottom, 0px)); background: #2a0810; border-top: 1px solid rgba(244, 197, 66, .45); }
+.toile-legende > div:first-child { flex: 1 1 340px; min-height: 6.6rem; max-width: 68ch; }
+.toile-legende h3 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 1.6rem; color: #f4c542; line-height: 1.2; margin-bottom: .3rem; }
+.toile-legende p { line-height: 1.5; }
+.toile-pas { display: flex; align-items: center; gap: 1rem; }
+.toile-pas span { min-width: 3.2rem; text-align: center; font-variant-numeric: tabular-nums; }
+.toile-pas button { min-height: 48px; min-width: 112px; padding: .6rem 1.2rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .5); background: none; color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
+.toile-pas button:last-child { background: #fff; color: #8c1d2f; border-color: #fff; }
+.toile-pas button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 768px) {
+    .regard { min-height: 0; padding: 78vw 1.5rem 3.4rem; background: linear-gradient(rgba(42, 8, 16, 0) 40vw, #2a0810 80vw), url(images/tableau-petit.webp) 50% 0 / 150% auto no-repeat #2a0810; background-position: 0 0, 60% -34vw; }
+    .regard-boutons button { flex: 1 1 100%; }
+    .toile-legende > div:first-child { flex-basis: 100%; min-height: 9rem; }
+    .toile-pas { width: 100%; justify-content: space-between; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 
