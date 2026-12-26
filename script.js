@@ -263,13 +263,56 @@ function initFlipCards() {
 }
 document.addEventListener('DOMContentLoaded', initFlipCards);
 
-// ========== LIVRE D'OR : prépare un e-mail, sans serveur ==========
-document.getElementById('livreOr').addEventListener('submit', e => {
+// ========== LIVRE D'OR ==========
+// Service hébergé chez o2switch. S'il ne répond pas, le formulaire prépare un e-mail.
+const LIVRE_OR = 'https://lhusser.fr/mittelart-livre-or/';
+const formLivre = document.getElementById('livreOr');
+const noteLivre = document.getElementById('livreOrNote');
+let livreActif = false;
+
+function afficherMots(messages) {
+    const zone = document.getElementById('mots');
+    zone.replaceChildren(...messages.map(m => {
+        const carte = document.createElement('figure');
+        const texte = document.createElement('blockquote');
+        const auteur = document.createElement('figcaption');
+        const [a, mo, jo] = m.date.split('-').map(Number);
+        texte.textContent = m.message;
+        auteur.textContent = m.nom + (m.ville ? ', ' + m.ville : '') + ' · ' + new Date(a, mo - 1, jo).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+        carte.append(texte, auteur);
+        return carte;
+    }));
+    zone.hidden = !messages.length;
+}
+
+fetch(LIVRE_OR).then(r => r.json()).then(r => {
+    if (!r.ok) return;
+    livreActif = true;
+    noteLivre.textContent = 'Votre nom, votre ville et votre message apparaîtront ici après validation par Henri Husser.';
+    afficherMots(r.messages);
+}).catch(() => {});
+
+formLivre.addEventListener('submit', async e => {
     e.preventDefault();
     const v = id => document.getElementById(id).value.trim();
-    const corps = v('message') + '\n\n' + v('name') + (v('city') ? ', ' + v('city') : '');
-    window.location.href = 'mailto:hehusser@estvideo.fr?subject=' + encodeURIComponent('Livre d’or Mittel’art 2027') + '&body=' + encodeURIComponent(corps);
-    document.getElementById('livreOrNote').textContent = 'Si votre messagerie ne s’ouvre pas, écrivez directement à hehusser@estvideo.fr.';
+    if (!livreActif) {
+        const corps = v('message') + '\n\n' + v('name') + (v('city') ? ', ' + v('city') : '');
+        window.location.href = 'mailto:hehusser@estvideo.fr?subject=' + encodeURIComponent('Livre d’or Mittel’art 2027') + '&body=' + encodeURIComponent(corps);
+        noteLivre.textContent = 'Si votre messagerie ne s’ouvre pas, écrivez directement à hehusser@estvideo.fr.';
+        return;
+    }
+    const bouton = formLivre.querySelector('button[type=submit]');
+    bouton.disabled = true;
+    noteLivre.textContent = 'Envoi en cours…';
+    try {
+        const r = await fetch(LIVRE_OR, { method: 'POST', body: new URLSearchParams({ nom: v('name'), ville: v('city'), message: v('message'), site_web: v('siteWeb') }) }).then(x => x.json());
+        if (!r.ok) throw new Error(r.erreur);
+        formLivre.reset();
+        noteLivre.textContent = 'Merci ! Votre mot a bien été reçu. Il apparaîtra ici dès qu’Henri l’aura validé.';
+    } catch (err) {
+        noteLivre.textContent = (err instanceof TypeError || err instanceof SyntaxError || !err.message ? 'L’envoi n’a pas abouti.' : err.message) + ' Votre texte est conservé, vous pouvez réessayer ou écrire à hehusser@estvideo.fr.';
+    }
+    bouton.disabled = false;
 });
 
 // ========== FILTER SYSTEM (AJOUTÉ) ==========

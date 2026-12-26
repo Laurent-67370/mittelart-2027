@@ -2938,6 +2938,15 @@ button.mobile-toggle { background: none; border: 0; }
     .retour-card-body h4 { font-size: 1rem; }
     .retour-card-body p { display: none; }
 }
+/* Livre d'or : messages publiés */
+.piege { position: absolute; left: -9999px; }
+.btn-guestbook:disabled { opacity: .6; cursor: progress; }
+.mots { columns: 2 280px; column-gap: 1.2rem; margin-top: 2.5rem; }
+.mots[hidden] { display: none; }
+.mots figure { break-inside: avoid; margin: 0 0 1.2rem; padding: 1.5rem; background: var(--bg-card); border-radius: 18px; box-shadow: 0 8px 28px rgba(74, 15, 28, .1); }
+.mots blockquote { font-family: 'Playfair Display', Georgia, serif; font-size: 1.1rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; color: var(--text-primary); }
+.mots figcaption { margin-top: .9rem; font-size: .92rem; color: var(--text-secondary); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

@@ -16,3 +16,7 @@ Site statique : aucun serveur ni étape de construction, il suffit de déposer l
 - **Photo d’œuvre** : ajouter `<img src="images/oeuvres/nom.jpg" alt="…">` à l’intérieur de son bloc `artiste-avatar`.
 - **Hébergement** : GitHub Pages, branche `main`, dossier racine. Chaque envoi sur `main` met le site à jour.
 - **Adresse du site** : remplacer `https://laurent-67370.github.io/mittelart-2027/` partout dans `index.html`. Les liens de partage suivent automatiquement.
+
+## Livre d’or
+
+Le formulaire utilise un petit service PHP hébergé à part, à l’adresse indiquée par `LIVRE_OR` dans `script.js`. Chaque message est validé par e-mail avant d’apparaître. Si le service ne répond pas, le formulaire prépare un e-mail à la place.

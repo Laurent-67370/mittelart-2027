@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://laurent-67370.github.io/mittelart-2027/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=2027-1">
+<link rel="stylesheet" href="styles.css?v=2027-2">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -1104,6 +1104,7 @@
             </div>
 
             <form id="livreOr" class="guestbook-form">
+                <div class="piege" aria-hidden="true"><label for="siteWeb">Ne pas remplir</label><input id="siteWeb" tabindex="-1" autocomplete="off"></div>
 
                 <div class="form-grid">
                     <div class="form-group">
@@ -1117,6 +1118,7 @@
                             type="text"
                             id="name"
                             name="name"
+                            maxlength="60"
                             placeholder="Jean Dupont"
                             required
                         />
@@ -1134,6 +1136,7 @@
                         type="text"
                         id="city"
                         name="city"
+                        maxlength="60"
                         placeholder="Strasbourg, Mittelhausbergen..."
                     />
                 </div>
@@ -1151,6 +1154,7 @@
                     <textarea
                         id="message"
                         name="message"
+                        maxlength="1500"
                         rows="6"
                         placeholder="Partagez vos impressions sur l'exposition, les œuvres qui vous ont touché, ou laissez un message aux artistes..."
                         required
@@ -1168,6 +1172,7 @@
             </form>
 
             <p class="guestbook-note" id="livreOrNote" role="status">Votre messagerie s’ouvrira avec votre mot déjà rédigé : il ne restera qu’à l’envoyer.</p>
+            <div class="mots" id="mots" aria-label="Messages des visiteurs" hidden></div>
         </div>
     </section>
 
@@ -1291,6 +1296,6 @@
     </a>
 
 
-    <script src="script.js?v=2027-1"></script>
+    <script src="script.js?v=2027-2"></script>
 </body>
 </html>
