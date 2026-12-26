@@ -3120,6 +3120,33 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .invitation-outils button { min-height: 48px; padding: .6rem 1.5rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .55); background: none; color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
 .invitation-outils button:first-child { background: #f4c542; border-color: #f4c542; color: #3a0b16; }
 
+/* Mur d'œuvres */
+.mur { padding: 5rem 2rem; background: linear-gradient(#efe8e3, #e2d8d1); }
+.mur[hidden] { display: none; }
+[data-theme="dark"] .mur { background: linear-gradient(#2c191b, #1f1011); }
+[data-theme="dark"] .mur .section-title { color: #faf7f5; }
+.accrochage { --h: 270px; display: flex; flex-wrap: wrap; gap: 2.4rem 2.2rem; max-width: 1400px; margin: 0 auto; }
+.accrochage::after { content: ''; flex: 1e4 1 0; }
+.accrochage button { flex: var(--r) 1 calc(var(--h) * var(--r)); max-width: calc(var(--h) * var(--r) * 1.45); min-width: 0; padding: 0; border: 0; background: none; color: var(--text-primary); font: 400 1rem/1.35 Outfit, sans-serif; text-align: left; cursor: pointer; }
+.accrochage img { display: block; width: 100%; height: auto; margin-bottom: .8rem; border: 7px solid #211312; outline: 1px solid rgba(255, 255, 255, .16); outline-offset: -7px; box-shadow: 0 16px 26px -8px rgba(40, 14, 12, .5); transition: transform .4s ease, box-shadow .4s ease; }
+.accrochage button:hover img { transform: translateY(-4px); box-shadow: 0 24px 34px -10px rgba(40, 14, 12, .55); }
+.accrochage strong { display: block; font-weight: 600; }
+.accrochage span { font-family: 'Playfair Display', Georgia, serif; font-style: italic; color: var(--text-secondary); }
+.artiste-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.artiste-avatar { position: relative; overflow: hidden; }
+
+.oeuvre { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 1.2rem; background: #170508; color: #fff; overflow: hidden; }
+.oeuvre[open] { display: flex; flex-direction: column; gap: 1rem; }
+.oeuvre figure { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+.oeuvre img { flex: 0 1 auto; min-height: 0; max-width: 100%; width: auto; height: auto; object-fit: contain; }
+.oeuvre figcaption { flex: none; display: grid; gap: .1rem; text-align: center; }
+.oeuvre figcaption strong { font: italic 600 1.45rem/1.25 'Playfair Display', Georgia, serif; color: #f4c542; }
+.oeuvre figcaption span:last-child { font-size: .95rem; color: rgba(255, 255, 255, .8); min-height: 1.4em; }
+.oeuvre-outils { display: flex; justify-content: center; gap: .6rem; }
+.oeuvre-outils button { min-height: 48px; min-width: 48px; padding: .5rem 1.1rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .5); background: none; color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
+.oeuvre-outils button[hidden] { display: none; }
+@media (max-width: 768px) { .accrochage { --h: 150px; gap: 1.6rem 1.1rem; } .accrochage button { font-size: .92rem; } .accrochage img { border-width: 5px; outline-offset: -5px; } .mur { padding: 3.4rem 1.5rem; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

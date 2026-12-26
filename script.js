@@ -627,3 +627,56 @@ document.getElementById('voirCarte').addEventListener('click', () => {
     document.getElementById('invitationFermer').addEventListener('click', () => boite.close());
     boite.addEventListener('click', ev => { if (ev.target === boite) boite.close(); });
 }
+
+// ========== MUR D'ŒUVRES : rempli depuis oeuvres.json ==========
+fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
+    if (!oeuvres.length) return;
+    const $ = id => document.getElementById(id);
+    const boite = $('oeuvre');
+    const cartes = new Map([...document.querySelectorAll('.artiste-item')].map(c => [c.querySelector('h4').textContent, c]));
+    const fiche = o => [o.technique, o.dimensions, o.annee].filter(Boolean).join(', ');
+    let rang = 0;
+    function montrer(n) {
+        rang = (n + oeuvres.length) % oeuvres.length;
+        const o = oeuvres[rang], i = $('oeuvreImage');
+        i.width = o.largeur; i.height = o.hauteur;
+        i.src = o.image; i.alt = `${o.titre || 'Œuvre'}, ${o.artiste}`;
+        $('oeuvreTitre').textContent = o.titre || 'Sans titre';
+        $('oeuvreArtiste').textContent = o.artiste;
+        $('oeuvreFiche').textContent = fiche(o);
+        $('oeuvreVoir').hidden = !cartes.has(o.artiste);
+    }
+    $('accrochage').append(...oeuvres.map((o, n) => {
+        const b = document.createElement('button'), i = new Image(o.largeur, o.hauteur);
+        const nom = document.createElement('strong'), titre = document.createElement('span');
+        b.type = 'button';
+        b.style.setProperty('--r', o.largeur / o.hauteur);
+        i.loading = 'lazy'; i.src = o.image; i.alt = '';
+        nom.textContent = o.artiste;
+        titre.textContent = o.titre || 'Sans titre';
+        b.append(i, nom, titre);
+        b.addEventListener('click', () => { montrer(n); boite.showModal(); });
+        // La première œuvre d'un artiste remplace ses initiales sur sa carte
+        const avatar = cartes.get(o.artiste)?.querySelector('.artiste-avatar');
+        if (avatar && !avatar.firstChild) avatar.append(Object.assign(new Image(), { src: o.image, alt: '', loading: 'lazy' }));
+        return b;
+    }));
+    $('oeuvres').hidden = false;
+    $('oeuvreAvant').addEventListener('click', () => montrer(rang - 1));
+    $('oeuvreApres').addEventListener('click', () => montrer(rang + 1));
+    $('oeuvreFermer').addEventListener('click', () => boite.close());
+    $('oeuvreVoir').addEventListener('click', () => {
+        const c = cartes.get(oeuvres[rang].artiste);
+        boite.close();
+        document.querySelector('.filter-btn[data-filter="all"]').click();
+        c.scrollIntoView({ block: 'center' });
+        if (!c.classList.contains('flipped')) setTimeout(() => c.click(), 700);
+    });
+    boite.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') montrer(rang - 1); if (e.key === 'ArrowRight') montrer(rang + 1); });
+    let debut = null;
+    boite.addEventListener('touchstart', e => { debut = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    boite.addEventListener('touchend', e => {
+        const d = debut === null ? 0 : e.changedTouches[0].clientX - debut;
+        if (Math.abs(d) > 60) montrer(rang + (d < 0 ? 1 : -1));
+    });
+}).catch(() => {});

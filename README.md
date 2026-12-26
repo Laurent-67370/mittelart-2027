@@ -21,6 +21,18 @@ Site statique : aucun serveur ni étape de construction, il suffit de déposer l
 
 La visite guidée se règle dans `script.js`, liste `visite` : position du détail (`x`, `y`), largeur montrée (`z`), titre et texte. La position des lampes de l’accueil est dans la liste `lampes`. Images : `tableau.webp`, `tableau-petit.webp` et `tableau-detail.webp` (grand format, chargé à l’ouverture).
 
+## Mur d’œuvres
+
+La section reste cachée tant que `oeuvres.json` est vide. Une ligne par œuvre ; le nom doit être écrit exactement comme sur la carte de l’artiste :
+
+```json
+[
+  {"artiste": "Nom Prénom", "titre": "Titre", "technique": "Huile sur toile", "dimensions": "60 × 80 cm", "annee": "2026", "image": "images/oeuvres/fichier.webp", "largeur": 1600, "hauteur": 1200}
+]
+```
+
+La première œuvre d’un artiste remplace aussi ses initiales sur sa carte.
+
 ## Livre d’or
 
 Le formulaire utilise un petit service PHP hébergé à part, à l’adresse indiquée par `LIVRE_OR` dans `script.js`. Chaque message est validé par e-mail avant d’apparaître. Si le service ne répond pas, le formulaire prépare un e-mail à la place.
