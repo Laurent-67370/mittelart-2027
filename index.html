@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://mittelart-2027.netlify.app/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=2027-6">
+<link rel="stylesheet" href="styles.css?v=2027-7">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -1039,9 +1039,13 @@
                 </div>
             </div>
             <div class="lieu-map" id="carte">
-                <p>La carte est fournie par Google, qui reçoit alors votre adresse IP.</p>
-                <button type="button" id="voirCarte">Afficher la carte</button>
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Espace%20Sportif%20et%20Culturel%2C%20rue%20des%20Jardins%2C%2067206%20Mittelhausbergen" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+                <svg class="carte-repere" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 0C5.4 0 0 5.3 0 11.9 0 20.4 12 30 12 30s12-9.6 12-18.1C24 5.3 18.6 0 12 0z" fill="#f4c542"/><circle cx="12" cy="11.8" r="4.6" fill="#7d1424"/></svg>
+                <p class="carte-lieu">Rue des Jardins, Mittelhausbergen</p>
+                <div class="carte-boutons">
+                    <button type="button" id="voirCarte">Voir la carte</button>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Espace%20Sportif%20et%20Culturel%2C%20rue%20des%20Jardins%2C%2067206%20Mittelhausbergen" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+                </div>
+                <p class="carte-note">Carte Google, chargée à votre demande</p>
             </div>
         </div>
     </section>
@@ -1199,6 +1203,6 @@
     </a>
 
 
-    <script src="script.js?v=2027-6"></script>
+    <script src="script.js?v=2027-7"></script>
 </body>
 </html>
