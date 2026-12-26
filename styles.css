@@ -2955,6 +2955,50 @@ button.mobile-toggle { background: none; border: 0; }
 .back-to-top { bottom: 5.6rem; }
 footer { padding-bottom: 10rem; }
 
+/* Programme : vernissage mis en avant */
+.vernissage { position: relative; max-width: 1000px; margin: 0 auto 1.6rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem 3.5rem; align-items: center; padding: 3rem; border-radius: 24px; overflow: hidden; color: #fff; background: linear-gradient(90deg, rgba(58, 11, 22, .94), rgba(125, 20, 36, .8) 55%, rgba(125, 20, 36, .35)), url(images/tableau.webp) 50% 17% / cover; border: 1px solid rgba(244, 197, 66, .45); }
+.vernissage-heure { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(3.4rem, 8vw, 5.6rem); line-height: 1; color: #f4c542; font-variant-numeric: lining-nums; }
+.vernissage h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 2rem; line-height: 1.15; }
+.vernissage-date { font-weight: 600; margin: .2rem 0 .7rem; }
+.vernissage-texte > p:not(.vernissage-date) { max-width: 46ch; }
+.vernissage a { display: inline-flex; align-items: center; min-height: 46px; margin-top: 1.2rem; padding: .6rem 1.5rem; border-radius: 50px; background: #fff; color: #8c1d2f; font-weight: 600; text-decoration: none; }
+.programme-grid { gap: 1.6rem; }
+.programme-card { padding: 2rem 2.5rem; }
+.programme-day { font-size: 1.35rem; margin-bottom: .3rem; }
+.programme-heures { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.1; color: #fff; font-variant-numeric: lining-nums; white-space: nowrap; }
+
+/* Carte à la demande, contact compact, mentions */
+.lieu-map { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; color: var(--text-secondary); aspect-ratio: 3 / 2; }
+.lieu-map p { max-width: 30ch; padding: 0 1rem; }
+.lieu-map button { min-height: 50px; padding: .8rem 1.9rem; border: 0; border-radius: 50px; background: linear-gradient(135deg, #8c1d2f, #c4302c); color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
+.lieu-map a, .guestbook-lien a { color: var(--accent); text-underline-offset: 4px; }
+.guestbook-lien { text-align: center; margin-top: 1rem; }
+.contact-content { max-width: 1000px; }
+.contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.4rem; }
+.contact-card { display: flex; align-items: center; gap: 1rem; padding: 1.3rem 1.4rem; text-align: left; text-decoration: none; color: var(--text-primary) !important; }
+.contact-card svg { width: 30px; height: 30px; margin: 0; flex: none; color: var(--accent); }
+.contact-card span { overflow-wrap: anywhere; }
+.contact-card strong { display: block; font-weight: 600; }
+.footer-bottom a { color: #fff; text-underline-offset: 4px; }
+.section-header { margin-bottom: 3rem; }
+.mentions { max-width: 760px; margin: 0 auto; padding: 8rem 1.5rem 4rem; }
+.mentions h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin-bottom: 1.5rem; }
+.mentions h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.5rem; margin: 2.4rem 0 .7rem; scroll-margin-top: 90px; }
+.mentions p, .mentions li { font-size: 1.05rem; margin-bottom: .7rem; }
+.mentions ul { padding-left: 1.3rem; }
+.mentions a { color: var(--accent); overflow-wrap: anywhere; }
+@media (max-width: 768px) {
+    section, .artistes { padding-top: 3.4rem; padding-bottom: 3.4rem; }
+    .hero { padding-top: 0; padding-bottom: 0; }
+    .section-header { margin-bottom: 2rem; }
+    .vernissage { grid-template-columns: 1fr; padding: 2rem 1.6rem; background-position: 0 0, 50% 10%; background: linear-gradient(rgba(58, 11, 22, .72), rgba(125, 20, 36, .9)), url(images/tableau-petit.webp) 50% 12% / cover; }
+    .programme-grid { gap: 1rem; }
+    .programme-card { padding: 1.5rem 1.6rem; }
+    .contact-cards { grid-template-columns: 1fr; gap: .8rem; }
+    .about-grid, .lieu-grid { gap: 2rem; }
+    .about-image { max-width: 300px; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

@@ -465,3 +465,11 @@ function initSearch() {
 
 // Initialiser la recherche au chargement
 document.addEventListener('DOMContentLoaded', initSearch);
+// ========== CARTE : chargée seulement à la demande ==========
+document.getElementById('voirCarte').addEventListener('click', () => {
+    const cadre = document.createElement('iframe');
+    cadre.src = 'https://maps.google.com/maps?q=Espace+Sportif+et+Culturel+Mittelhausbergen&t=&z=15&ie=UTF8&iwloc=&output=embed';
+    cadre.title = 'Carte : Espace Sportif et Culturel de Mittelhausbergen';
+    cadre.referrerPolicy = 'no-referrer-when-downgrade';
+    document.getElementById('carte').replaceChildren(cadre);
+});
