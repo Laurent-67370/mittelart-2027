@@ -1,0 +1,424 @@
+// ========== DARK MODE ==========
+function initDarkMode() {
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    
+    // Check for saved theme preference or default to 'light'
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    html.setAttribute('data-theme', currentTheme);
+    
+    // Toggle theme on button click
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            
+            // Add animation class
+            themeToggle.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                themeToggle.style.transform = '';
+            }, 150);
+        });
+    }
+}
+
+// Initialize dark mode on load
+document.addEventListener('DOMContentLoaded', initDarkMode);
+
+// Navbar scroll effect
+window.addEventListener('scroll', function() {
+    const navbar = document.getElementById('navbar');
+    const backToTop = document.getElementById('backToTop');
+    
+    if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+        if (backToTop) backToTop.classList.add('visible');
+    } else {
+        navbar.classList.remove('scrolled');
+        if (backToTop) backToTop.classList.remove('visible');
+    }
+});
+
+// Mobile menu toggle
+function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenu.classList.toggle('active');
+    document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+}
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
+
+// ========== COUNTDOWN ==========
+const eventDate = new Date('2027-03-06T14:00:00+01:00').getTime();
+
+const finDate = new Date('2027-03-07T19:00:00+01:00').getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = eventDate - now;
+
+    if (distance < 0) {
+        document.getElementById('countdown').innerHTML = '<div class="countdown-ended">' + (now < finDate ? 'L’exposition est ouverte !' : 'Merci de votre visite !') + '</div>';
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent = days.toString().padStart(2, '0');
+    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ========== CALENDAR FUNCTIONS ==========
+const eventDetails = {
+    title: "Mittel'art 2027 - Exposition Peintures & Sculptures",
+    description: "15e édition de l'exposition Mittel'art à Mittelhausbergen. Peintures et sculptures d'artistes régionaux.",
+    location: "Espace Sportif et Culturel, Rue des Jardins, 67206 Mittelhausbergen",
+    startDate: "2027-03-06",
+    startTime: "14:00",
+    endDate: "2027-03-07",
+    endTime: "19:00"
+};
+
+function addToCalendar(type) {
+    const start = eventDetails.startDate.replace(/-/g, '') + 'T' + eventDetails.startTime.replace(':', '') + '00';
+    const end = eventDetails.endDate.replace(/-/g, '') + 'T' + eventDetails.endTime.replace(':', '') + '00';
+
+    let url = '';
+
+    switch(type) {
+        case 'google':
+            url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(eventDetails.title)}&dates=${start}/${end}&details=${encodeURIComponent(eventDetails.description)}&location=${encodeURIComponent(eventDetails.location)}`;
+            window.open(url, '_blank');
+            break;
+
+        case 'outlook':
+            url = `https://outlook.live.com/calendar/0/deeplink/compose?subject=${encodeURIComponent(eventDetails.title)}&body=${encodeURIComponent(eventDetails.description)}&location=${encodeURIComponent(eventDetails.location)}&startdt=${eventDetails.startDate}T${eventDetails.startTime}:00&enddt=${eventDetails.endDate}T${eventDetails.endTime}:00`;
+            window.open(url, '_blank');
+            break;
+
+        case 'apple':
+        case 'ics':
+            const link = document.createElement('a');
+            link.href = 'mittelart-2027.ics';
+            link.download = 'mittelart-2027.ics';
+            link.click();
+            showToast('Fichier calendrier téléchargé !');
+            break;
+    }
+}
+
+// ========== SHARE FUNCTIONS ==========
+const shareUrl = document.querySelector('link[rel=canonical]').href;
+const shareUrlWhatsApp = shareUrl;
+const shareTitle = "Mittel'art 2027 - Exposition Peintures & Sculptures";
+const shareText = "Découvrez la 15e édition de Mittel'art, exposition de peintures et sculptures à Mittelhausbergen les 6 & 7 mars 2027 !";
+
+function shareOn(platform) {
+    let url = '';
+
+    switch(platform) {
+        case 'facebook':
+            url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            break;
+        case 'twitter':
+            url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
+            break;
+        case 'whatsapp':
+            url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrlWhatsApp)}`;
+            break;
+        case 'email':
+            url = `mailto:?subject=${encodeURIComponent(shareTitle)}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}`;
+            window.location.href = url;
+            return;
+    }
+
+    window.open(url, '_blank', 'width=600,height=400');
+}
+
+function copyLink() {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+        showToast('Lien copié dans le presse-papier !');
+    }).catch(() => {
+        // Fallback for older browsers
+        const input = document.createElement('input');
+        input.value = shareUrl;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        showToast('Lien copié !');
+    });
+}
+
+// ========== TOAST NOTIFICATION ==========
+function showToast(message) {
+    // Remove existing toast
+    const existingToast = document.querySelector('.toast');
+    if (existingToast) existingToast.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+        </svg>
+        ${message}
+    `;
+    document.body.appendChild(toast);
+
+    setTimeout(() => toast.classList.add('show'), 10);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
+
+// ========== SCROLL ANIMATIONS ==========
+function initScrollAnimations() {
+    // Ajouter les classes d'animation aux éléments
+    const animateElements = [
+        { selector: '.section-header', class: 'scroll-animate' },
+        { selector: '.about-image', class: 'scroll-animate-left' },
+        { selector: '.about-content', class: 'scroll-animate-right' },
+        { selector: '.about-stats .stat-item', class: 'scroll-animate-scale' },
+        { selector: '.programme-card', class: 'scroll-animate' },
+        { selector: '.lieu-info', class: 'scroll-animate-left' },
+        { selector: '.lieu-map', class: 'scroll-animate-right' },
+        { selector: '.partner-item', class: 'scroll-animate-scale' },
+        { selector: '.contact-card', class: 'scroll-animate' },
+        { selector: '.retour-card', class: 'scroll-animate' },
+        { selector: '.founder-section', class: 'scroll-animate' },
+        { selector: '.artistes-stats .stat-category', class: 'scroll-animate-scale' },
+        { selector: '.artiste-item', class: 'scroll-animate-scale' }
+    ];
+
+    animateElements.forEach(item => {
+        document.querySelectorAll(item.selector).forEach((el, index) => {
+            el.classList.add(item.class);
+            // Ajouter un délai pour l'effet cascade
+            if (index > 0 && index < 5) {
+                el.classList.add('delay-' + index);
+            }
+        });
+    });
+
+    // Observer pour déclencher les animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    // Observer tous les éléments animables
+    document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right, .scroll-animate-scale').forEach(el => {
+        observer.observe(el);
+    });
+}
+
+// Lancer les animations au chargement
+document.addEventListener('DOMContentLoaded', initScrollAnimations);
+
+// ========== CARTES À RETOURNER ==========
+function initFlipCards() {
+    document.querySelectorAll('.artiste-item').forEach(item => {
+        const verso = item.querySelector('.artiste-card-back');
+        const nom = item.querySelector('h4').textContent;
+        item.tabIndex = 0;
+        item.setAttribute('role', 'group');
+        item.setAttribute('aria-label', nom + ', carte à retourner');
+        const retourner = () => { verso.inert = !item.classList.toggle('flipped'); };
+        item.addEventListener('click', e => { if (!e.target.closest('a')) retourner(); });
+        item.addEventListener('keydown', e => {
+            if (e.target === item && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); retourner(); }
+        });
+    });
+}
+document.addEventListener('DOMContentLoaded', initFlipCards);
+
+// ========== LIVRE D'OR : prépare un e-mail, sans serveur ==========
+document.getElementById('livreOr').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const corps = v('message') + '\n\n' + v('name') + (v('city') ? ', ' + v('city') : '');
+    window.location.href = 'mailto:hehusser@estvideo.fr?subject=' + encodeURIComponent('Livre d’or Mittel’art 2027') + '&body=' + encodeURIComponent(corps);
+    document.getElementById('livreOrNote').textContent = 'Si votre messagerie ne s’ouvre pas, écrivez directement à hehusser@estvideo.fr.';
+});
+
+// ========== FILTER SYSTEM (AJOUTÉ) ==========
+function initFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const artistItems = document.querySelectorAll('.artiste-item');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // 1. Gestion de la classe active sur les boutons
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filterValue = btn.getAttribute('data-filter');
+
+            // 2. Filtrage des artistes
+            artistItems.forEach(item => {
+                const specialty = item.getAttribute('data-specialty');
+                let shouldShow = false;
+
+                if (filterValue === 'all') {
+                    shouldShow = true;
+                } else if (filterValue === 'autre') {
+                    // Le filtre "autre" regroupe : mixed, photo, verrier
+                    if (['photo', 'verrier'].includes(specialty)) {
+                        shouldShow = true;
+                    }
+                } else {
+                    // Correspondance exacte (peinture ou sculpture)
+                    if ((specialty === filterValue || specialty === 'mixed')) {
+                        shouldShow = true;
+                    }
+                }
+
+                // 3. Application de l'affichage/masquage
+                if (shouldShow) {
+                    item.classList.remove('hide');
+                    item.classList.add('show');
+                } else {
+                    item.classList.add('hide');
+                    item.classList.remove('show');
+                }
+            });
+        });
+    });
+}
+
+// Initialiser les filtres au chargement
+document.addEventListener('DOMContentLoaded', initFilters);
+
+// ========== SEARCH FUNCTIONALITY ==========
+const sansAccents = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+function initSearch() {
+    const searchInput = document.getElementById('artistSearch');
+    const clearBtn = document.getElementById('clearSearch');
+    const artistItems = document.querySelectorAll('.artiste-item');
+
+    if (!searchInput) return;
+
+    // Fonction de recherche combinée avec les filtres
+    function performSearch() {
+        const searchTerm = sansAccents(searchInput.value.trim());
+
+        // Afficher/masquer le bouton de réinitialisation
+        if (clearBtn) {
+            clearBtn.style.display = searchTerm ? 'flex' : 'none';
+        }
+
+        // Obtenir le filtre actif
+        const activeFilter = document.querySelector('.filter-btn.active');
+        const filterValue = activeFilter ? activeFilter.getAttribute('data-filter') : 'all';
+
+        let visibleCount = 0;
+
+        artistItems.forEach(item => {
+            const artistName = sansAccents(item.querySelector('.artiste-info h4').textContent);
+            const specialty = item.getAttribute('data-specialty');
+
+            // Vérifier si l'artiste correspond au filtre
+            let matchesFilter = false;
+            if (filterValue === 'all') {
+                matchesFilter = true;
+            } else if (filterValue === 'autre') {
+                matchesFilter = ['photo', 'verrier'].includes(specialty);
+            } else {
+                matchesFilter = (specialty === filterValue || specialty === 'mixed');
+            }
+
+            // Vérifier si l'artiste correspond à la recherche
+            const matchesSearch = searchTerm === '' || artistName.includes(searchTerm);
+
+            // Afficher uniquement si les deux conditions sont remplies
+            if (matchesFilter && matchesSearch) {
+                item.classList.remove('hide');
+                item.classList.add('show');
+                visibleCount++;
+            } else {
+                item.classList.add('hide');
+                item.classList.remove('show');
+            }
+        });
+
+        // Afficher un message si aucun résultat
+        updateSearchResults(visibleCount, searchTerm);
+    }
+
+    // Fonction pour mettre à jour l'affichage des résultats
+    function updateSearchResults(count, searchTerm) {
+        // Supprimer l'ancien message s'il existe
+        const existingMsg = document.querySelector('.search-results-message');
+        if (existingMsg) existingMsg.remove();
+
+        // Si pas de résultats, afficher un message
+        if (count === 0 && searchTerm !== '') {
+            const message = document.createElement('div');
+            message.className = 'search-results-message';
+            message.textContent = 'Aucun artiste trouvé pour cette recherche';
+            const grid = document.querySelector('.artistes-grid');
+            if (grid) {
+                grid.parentNode.insertBefore(message, grid);
+            }
+        }
+    }
+
+    // Événement de saisie
+    searchInput.addEventListener('input', performSearch);
+
+    // Événement pour le bouton de réinitialisation
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            performSearch();
+            searchInput.focus();
+        });
+    }
+
+    // Réapliquer la recherche quand on clique sur un filtre
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Attendre que le filtre soit appliqué, puis réappliquer la recherche
+            setTimeout(performSearch, 100);
+        });
+    });
+
+    // Rendre la fonction accessible globalement pour la réutiliser
+    window.performArtistSearch = performSearch;
+}
+
+// Initialiser la recherche au chargement
+document.addEventListener('DOMContentLoaded', initSearch);
