@@ -3008,6 +3008,13 @@ footer { padding: 2.6rem 1.5rem 7rem; }
 .footer-bottom p { margin: .2rem 0; }
 @media (max-width: 480px) { .footer-partage { display: grid; grid-template-columns: 1fr 1fr; max-width: 330px; margin-inline: auto; } .footer-partage p { grid-column: 1 / -1; font-size: 1.12rem; } .footer-partage button { padding: .6rem .5rem; } }
 
+.programme-heures { padding-bottom: 1.1rem; margin-bottom: 1.2rem; border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.programme-item { gap: 1rem; margin-bottom: 1rem; }
+.programme-item:last-child { margin-bottom: 0; }
+.programme-time { min-width: 58px; font-size: 1.05rem; }
+.programme-event strong { margin-bottom: .1rem; }
+.programme-event span { color: rgba(255, 255, 255, .75); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 
