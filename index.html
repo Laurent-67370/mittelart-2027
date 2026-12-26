@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://mittelart-2027.netlify.app/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=2027-10">
+<link rel="stylesheet" href="styles.css?v=2027-11">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -182,7 +182,7 @@
 
                 <div class="about-liens">
                     <a href="images/affiche-2027.jpg" target="_blank">Voir l’affiche</a>
-                    <a href="images/invitation-2027.jpg" target="_blank">Voir l’invitation</a>
+                    <a href="images/invitation-2027.jpg" target="_blank" id="voirInvitation">Voir l’invitation</a>
                 </div>
                 <div class="about-stats">
                     <div class="stat-item">
@@ -1215,6 +1215,18 @@
     </a>
 
 
+    <dialog class="invitation" id="invitation" aria-label="L’invitation, recto et verso">
+        <button type="button" class="invitation-carte" id="invitationCarte" aria-label="Retourner l’invitation">
+            <span>
+                <img data-src="images/invitation-2027.jpg" width="1000" height="2041" alt="Recto : le tableau de l’affiche et les dates de l’exposition, 6 et 7 mars 2027.">
+                <img data-src="images/invitation-2027-verso.jpg" width="1000" height="2041" alt="Verso : invitation au vernissage du samedi 6 mars 2027 à 18h30 et liste des 25 artistes présents.">
+            </span>
+        </button>
+        <div class="invitation-outils">
+            <button type="button" id="invitationTourner">Voir le verso</button>
+            <button type="button" id="invitationFermer">Fermer</button>
+        </div>
+    </dialog>
     <dialog class="toile" id="toile" aria-label="Le tableau de l’affiche en grand">
         <div class="toile-scene" id="toileScene"><img id="toileImage" width="2000" height="2828" alt="Tableau de l’affiche 2027 : un couple vu de dos sort d’une salle rouge éclairée de lampes jaunes ; il porte une valise, elle un chapeau noir et une robe à fleurs rouges." draggable="false"></div>
         <p class="toile-attente" id="toileAttente">Le tableau arrive…</p>
@@ -1228,6 +1240,6 @@
             <div class="toile-pas"><button type="button" id="toileAvant">Précédent</button><span id="toileRang"></span><button type="button" id="toileApres">Suivant</button></div>
         </div>
     </dialog>
-    <script src="script.js?v=2027-10"></script>
+    <script src="script.js?v=2027-11"></script>
 </body>
 </html>

@@ -607,3 +607,23 @@ document.getElementById('voirCarte').addEventListener('click', () => {
     scene.addEventListener('pointercancel', lever);
     addEventListener('resize', () => { if (boite.open) guide ? etape(rang, false) : dessiner(); });
 }
+
+// ========== INVITATION : recto et verso ==========
+{
+    const boite = document.getElementById('invitation');
+    const carte = document.getElementById('invitationCarte');
+    const bouton = document.getElementById('invitationTourner');
+    const tourner = verso => {
+        carte.classList.toggle('verso', verso);
+        bouton.textContent = verso ? 'Voir le recto' : 'Voir le verso';
+    };
+    document.getElementById('voirInvitation').addEventListener('click', ev => {
+        ev.preventDefault();
+        boite.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); });
+        tourner(false);
+        boite.showModal();
+    });
+    for (const b of [carte, bouton]) b.addEventListener('click', () => tourner(!carte.classList.contains('verso')));
+    document.getElementById('invitationFermer').addEventListener('click', () => boite.close());
+    boite.addEventListener('click', ev => { if (ev.target === boite) boite.close(); });
+}

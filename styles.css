@@ -3107,6 +3107,19 @@ body:has(.mentions-tete) .navbar { position: absolute; }
     .toile-pas { width: 100%; justify-content: space-between; }
 }
 
+/* Invitation à retourner */
+.invitation { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 1.2rem; background: none; overflow: hidden; }
+.invitation[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; }
+.invitation::backdrop { background: rgba(23, 5, 8, .93); }
+.invitation-carte { padding: 0; border: 0; background: none; cursor: pointer; perspective: 1600px; height: min(calc(100dvh - 8rem), calc((100vw - 2.4rem) * 2041 / 1000)); aspect-ratio: 1000 / 2041; }
+.invitation-carte span { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.3, .7, .3, 1); }
+.invitation-carte.verso span { transform: rotateY(180deg); }
+.invitation-carte img { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); }
+.invitation-carte img:last-child { transform: rotateY(180deg); }
+.invitation-outils { display: flex; gap: .8rem; }
+.invitation-outils button { min-height: 48px; padding: .6rem 1.5rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .55); background: none; color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
+.invitation-outils button:first-child { background: #f4c542; border-color: #f4c542; color: #3a0b16; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 
