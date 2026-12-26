@@ -24,7 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://mittelart-2027.netlify.app/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=2027-13">
+<link rel="stylesheet" href="styles.css?v=2027-14">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -206,7 +206,7 @@
         <div class="regard-texte">
             <span class="section-badge">L’œuvre de l’affiche</span>
             <h2 class="section-title">Regardez le tableau de près</h2>
-            <p>Approchez-vous comme devant la toile : la lumière des lampes, le tissu de la robe, les traits de pinceau du sol.</p>
+            <p>L’affiche 2027 est née de ce tableau de Henri Husser. Approchez-vous comme devant la toile : la lumière des lampes, le tissu de la robe, les traits de pinceau du sol.</p>
             <div class="regard-boutons">
                 <button type="button" data-visite="1">Suivre la visite guidée</button>
                 <button type="button" data-visite="0">Explorer librement</button>
@@ -257,24 +257,26 @@
             <button class="search-clear" id="clearSearch" style="display: none;">×</button>
         </div>
 
+        <!-- Pour ajouter le mot d’un artiste : <p class="artiste-mot">« … »</p> sous sa spécialité, au verso de sa carte -->
         <!-- Pour ajouter une photo d’œuvre : <img src="images/oeuvres/nom.jpg" alt="…"> à l’intérieur de <div class="artiste-avatar"> -->
         <div class="artistes-grid">
-            <div class="artiste-item" data-specialty="mixed">
+            <div class="artiste-item" style="--a:#7d1424;--b:#d9482f;--x:0%;--y:0%" data-specialty="mixed">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="DJ" style="--a:#7d1424;--b:#d9482f;--x:0%;--y:0%"></div>
+                        <div class="artiste-avatar" data-initials="DJ"></div>
                         <div class="artiste-info">
                             <h4>Daniel Jung</h4>
                             <div class="artiste-specialty">Peintures &amp; sculptures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="DJ" inert>
                         <div class="artiste-back-content">
                             <h4>Daniel Jung</h4>
+                            <div class="verso-specialite">Peintures &amp; sculptures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.facebook.com/DanielJungArtiste/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -285,23 +287,24 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="photo">
+            <div class="artiste-item" style="--a:#54265f;--b:#c23a5e;--x:37%;--y:23%" data-specialty="photo">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="JH" style="--a:#54265f;--b:#c23a5e;--x:37%;--y:23%"></div>
+                        <div class="artiste-avatar" data-initials="JH"></div>
                         <div class="artiste-info">
                             <h4>Jean-Jacques Helwig</h4>
                             <div class="artiste-specialty">Photoplasticien</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="JH" inert>
                         <div class="artiste-back-content">
                             <h4>Jean-Jacques Helwig</h4>
+                            <div class="verso-specialite">Photoplasticien</div>
                             <div class="artiste-contact">
                                 <a href="https://www.jjhelwig.fr/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -312,48 +315,50 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="mixed">
+            <div class="artiste-item" style="--a:#285f58;--b:#8fae62;--x:74%;--y:46%" data-specialty="mixed">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="SK" style="--a:#285f58;--b:#8fae62;--x:74%;--y:46%"></div>
+                        <div class="artiste-avatar" data-initials="SK"></div>
                         <div class="artiste-info">
                             <h4>Solange Kiessling</h4>
                             <div class="artiste-specialty">Peintures &amp; sculptures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="SK" inert>
                         <div class="artiste-back-content">
                             <h4>Solange Kiessling</h4>
+                            <div class="verso-specialite">Peintures &amp; sculptures</div>
                             <div class="artiste-contact">
                                 <a href="mailto:solange.kiessling@free.fr" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#d2502c;--b:#efb04c;--x:11%;--y:69%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="JC" style="--a:#d2502c;--b:#efb04c;--x:11%;--y:69%"></div>
+                        <div class="artiste-avatar" data-initials="JC"></div>
                         <div class="artiste-info">
                             <h4>Jocelyne Clerc</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="JC" inert>
                         <div class="artiste-back-content">
                             <h4>Jocelyne Clerc</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://tableau-en-tete.com" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -362,28 +367,29 @@
                                 <a href="mailto:joceline.clerc@gmail.com" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="verrier">
+            <div class="artiste-item" style="--a:#1d3f80;--b:#5a86d0;--x:48%;--y:22%" data-specialty="verrier">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="CM" style="--a:#1d3f80;--b:#5a86d0;--x:48%;--y:22%"></div>
+                        <div class="artiste-avatar" data-initials="CM"></div>
                         <div class="artiste-info">
                             <h4>Claude Mato</h4>
                             <div class="artiste-specialty">Artiste verrier</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="CM" inert>
                         <div class="artiste-back-content">
                             <h4>Claude Mato</h4>
+                            <div class="verso-specialite">Artiste verrier</div>
                             <div class="artiste-contact">
                                 <a href="https://artistes-libres.fr/claude-mato/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -392,51 +398,53 @@
                                 <a href="mailto:claude.mato@wanadoo.fr" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#7c1a49;--b:#e2703d;--x:85%;--y:45%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="JO" style="--a:#7c1a49;--b:#e2703d;--x:85%;--y:45%"></div>
+                        <div class="artiste-avatar" data-initials="JO"></div>
                         <div class="artiste-info">
                             <h4>Jaime Olivares</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="JO" inert>
                         <div class="artiste-back-content">
                             <h4>Jaime Olivares</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
-                                <p class="sans-lien">À découvrir sur place,<br>les 6 et 7 mars</p>
+                                <p class="sans-lien">À découvrir sur place les 6 et 7 mars</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#14506e;--b:#3a9b97;--x:22%;--y:68%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="SB" style="--a:#14506e;--b:#3a9b97;--x:22%;--y:68%"></div>
+                        <div class="artiste-avatar" data-initials="SB"></div>
                         <div class="artiste-info">
                             <h4>Stefan Beiu</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="SB" inert>
                         <div class="artiste-back-content">
                             <h4>Stefan Beiu</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://galerieaustrale.re/artistes/stefan-beiu-2/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -455,45 +463,47 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="sculpture">
+            <div class="artiste-item" style="--a:#8f4526;--b:#e0a044;--x:59%;--y:21%" data-specialty="sculpture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="AL" style="--a:#8f4526;--b:#e0a044;--x:59%;--y:21%"></div>
+                        <div class="artiste-avatar" data-initials="AL"></div>
                         <div class="artiste-info">
                             <h4>Anne Lombardi</h4>
                             <div class="artiste-specialty">Sculptures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="AL" inert>
                         <div class="artiste-back-content">
                             <h4>Anne Lombardi</h4>
+                            <div class="verso-specialite">Sculptures</div>
                             <div class="artiste-contact">
-                                <p class="sans-lien">À découvrir sur place,<br>les 6 et 7 mars</p>
+                                <p class="sans-lien">À découvrir sur place les 6 et 7 mars</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#d2502c;--b:#efb04c;--x:96%;--y:44%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="VG" style="--a:#d2502c;--b:#efb04c;--x:96%;--y:44%"></div>
+                        <div class="artiste-avatar" data-initials="VG"></div>
                         <div class="artiste-info">
                             <h4>Victor Grusevan</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="VG" inert>
                         <div class="artiste-back-content">
                             <h4>Victor Grusevan</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://victorgrusevan.fr/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -504,23 +514,25 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item avec-photo" style="--a:#1d3f80;--b:#5a86d0;--x:33%;--y:67%;--p:url(images/tableau-petit.webp)" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="HH" style="--a:#1d3f80;--b:#5a86d0;--x:33%;--y:67%"><img src="images/tableau-petit.webp" alt="Tableau de Henri Husser, œuvre de l’affiche 2027" loading="lazy" style="object-position:50% 14%"></div>
+                        <div class="artiste-avatar" data-initials="HH"><img src="images/tableau-petit.webp" alt="Tableau de Henri Husser, œuvre de l’affiche 2027" loading="lazy" style="object-position:50% 14%"></div>
                         <div class="artiste-info">
                             <h4>Henri Husser</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="HH" inert>
                         <div class="artiste-back-content">
                             <h4>Henri Husser</h4>
+                            <div class="verso-specialite">Peintures</div><p class="artiste-mot">Fondateur de Mittel’art</p>
                             <div class="artiste-contact">
+                                <a href="#tableau" data-visite="1" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Regarder son tableau</span></a>
                                 <a href="https://www.facebook.com/share/17kfsiR16o/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                                         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
@@ -528,28 +540,29 @@
                                 <a href="mailto:hehusser@estvideo.fr" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#7c1a49;--b:#e2703d;--x:70%;--y:20%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="BD" style="--a:#7c1a49;--b:#e2703d;--x:70%;--y:20%"></div>
+                        <div class="artiste-avatar" data-initials="BD"></div>
                         <div class="artiste-info">
                             <h4>Brigitte Di Scala</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="BD" inert>
                         <div class="artiste-back-content">
                             <h4>Brigitte Di Scala</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.riseart.com/artist/130939/brigitte-di-scala" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -560,22 +573,23 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#14506e;--b:#3a9b97;--x:7%;--y:43%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="RR" style="--a:#14506e;--b:#3a9b97;--x:7%;--y:43%"></div>
+                        <div class="artiste-avatar" data-initials="RR"></div>
                         <div class="artiste-info">
                             <h4>René Roth</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="RR" inert>
                         <div class="artiste-back-content">
                             <h4>René Roth</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://artistes-libres.fr/rene-roth/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -586,22 +600,23 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#8f4526;--b:#e0a044;--x:44%;--y:66%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="ÉK" style="--a:#8f4526;--b:#e0a044;--x:44%;--y:66%"></div>
+                        <div class="artiste-avatar" data-initials="ÉK"></div>
                         <div class="artiste-info">
                             <h4>Éliane Karakaya</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="ÉK" inert>
                         <div class="artiste-back-content">
                             <h4>Éliane Karakaya</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://karakaya.fr" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -610,51 +625,53 @@
                                 <a href="mailto:eliane@karakaya.fr" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#7d1424;--b:#d9482f;--x:81%;--y:19%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="PZ" style="--a:#7d1424;--b:#d9482f;--x:81%;--y:19%"></div>
+                        <div class="artiste-avatar" data-initials="PZ"></div>
                         <div class="artiste-info">
                             <h4>Pierre Zanuttini</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="PZ" inert>
                         <div class="artiste-back-content">
                             <h4>Pierre Zanuttini</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
-                                <p class="sans-lien">À découvrir sur place,<br>les 6 et 7 mars</p>
+                                <p class="sans-lien">À découvrir sur place les 6 et 7 mars</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#54265f;--b:#c23a5e;--x:18%;--y:42%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="FM" style="--a:#54265f;--b:#c23a5e;--x:18%;--y:42%"></div>
+                        <div class="artiste-avatar" data-initials="FM"></div>
                         <div class="artiste-info">
                             <h4>Françoise Maillet</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="FM" inert>
                         <div class="artiste-back-content">
                             <h4>Françoise Maillet</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.francoise-maillet.com/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -673,22 +690,23 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="sculpture">
+            <div class="artiste-item" style="--a:#285f58;--b:#8fae62;--x:55%;--y:65%" data-specialty="sculpture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="PR" style="--a:#285f58;--b:#8fae62;--x:55%;--y:65%"></div>
+                        <div class="artiste-avatar" data-initials="PR"></div>
                         <div class="artiste-info">
                             <h4>Paul Riethmuller</h4>
                             <div class="artiste-specialty">Sculptures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="PR" inert>
                         <div class="artiste-back-content">
                             <h4>Paul Riethmuller</h4>
+                            <div class="verso-specialite">Sculptures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.facebook.com/Paul-Riethmuller-Sculpteur-100063540728560/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -699,22 +717,23 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#14506e;--b:#3a9b97;--x:92%;--y:18%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="PN" style="--a:#14506e;--b:#3a9b97;--x:92%;--y:18%"></div>
+                        <div class="artiste-avatar" data-initials="PN"></div>
                         <div class="artiste-info">
                             <h4>Peggy Nullans</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="PN" inert>
                         <div class="artiste-back-content">
                             <h4>Peggy Nullans</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://mondialartacademia.com/user/peggy-nullans/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -725,22 +744,23 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#8f4526;--b:#e0a044;--x:29%;--y:41%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="PC" style="--a:#8f4526;--b:#e0a044;--x:29%;--y:41%"></div>
+                        <div class="artiste-avatar" data-initials="PC"></div>
                         <div class="artiste-info">
                             <h4>Patrick Chaboud</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="PC" inert>
                         <div class="artiste-back-content">
                             <h4>Patrick Chaboud</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.aida-galerie.com/artists/patrick-chaboud" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -751,45 +771,47 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#7d1424;--b:#d9482f;--x:66%;--y:64%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="LF" style="--a:#7d1424;--b:#d9482f;--x:66%;--y:64%"></div>
+                        <div class="artiste-avatar" data-initials="LF"></div>
                         <div class="artiste-info">
                             <h4>Liliane Frattaroli</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="LF" inert>
                         <div class="artiste-back-content">
                             <h4>Liliane Frattaroli</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
-                                <p class="sans-lien">À découvrir sur place,<br>les 6 et 7 mars</p>
+                                <p class="sans-lien">À découvrir sur place les 6 et 7 mars</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="sculpture">
+            <div class="artiste-item" style="--a:#54265f;--b:#c23a5e;--x:3%;--y:17%" data-specialty="sculpture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="NK" style="--a:#54265f;--b:#c23a5e;--x:3%;--y:17%"></div>
+                        <div class="artiste-avatar" data-initials="NK"></div>
                         <div class="artiste-info">
                             <h4>Nicole Kopp</h4>
                             <div class="artiste-specialty">Sculptures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="NK" inert>
                         <div class="artiste-back-content">
                             <h4>Nicole Kopp</h4>
+                            <div class="verso-specialite">Sculptures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.aida-galerie.com" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -800,45 +822,47 @@
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#285f58;--b:#8fae62;--x:40%;--y:40%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="CB" style="--a:#285f58;--b:#8fae62;--x:40%;--y:40%"></div>
+                        <div class="artiste-avatar" data-initials="CB"></div>
                         <div class="artiste-info">
                             <h4>Claude Bernhart</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="CB" inert>
                         <div class="artiste-back-content">
                             <h4>Claude Bernhart</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
-                                <p class="sans-lien">À découvrir sur place,<br>les 6 et 7 mars</p>
+                                <p class="sans-lien">À découvrir sur place les 6 et 7 mars</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#d2502c;--b:#efb04c;--x:77%;--y:63%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="JD" style="--a:#d2502c;--b:#efb04c;--x:77%;--y:63%"></div>
+                        <div class="artiste-avatar" data-initials="JD"></div>
                         <div class="artiste-info">
                             <h4>Jordane Desjardins</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="JD" inert>
                         <div class="artiste-back-content">
                             <h4>Jordane Desjardins</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.jordanedesjardins.com/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -847,28 +871,29 @@
                                 <a href="mailto:contact@jordanedesjardins.com" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#1d3f80;--b:#5a86d0;--x:14%;--y:16%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="RP" style="--a:#1d3f80;--b:#5a86d0;--x:14%;--y:16%"></div>
+                        <div class="artiste-avatar" data-initials="RP"></div>
                         <div class="artiste-info">
                             <h4>Roland Perret</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="RP" inert>
                         <div class="artiste-back-content">
                             <h4>Roland Perret</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://www.roland-perret.com/" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
@@ -877,60 +902,62 @@
                                 <a href="mailto:contact@roland-perret.com" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#7c1a49;--b:#e2703d;--x:51%;--y:39%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="TS" style="--a:#7c1a49;--b:#e2703d;--x:51%;--y:39%"></div>
+                        <div class="artiste-avatar" data-initials="TS"></div>
                         <div class="artiste-info">
                             <h4>Théo Sauer</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="TS" inert>
                         <div class="artiste-back-content">
                             <h4>Théo Sauer</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
-                                <p class="sans-lien">À découvrir sur place,<br>les 6 et 7 mars</p>
+                                <p class="sans-lien">À découvrir sur place les 6 et 7 mars</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="artiste-item" data-specialty="peinture">
+            <div class="artiste-item" style="--a:#54265f;--b:#c23a5e;--x:88%;--y:62%" data-specialty="peinture">
                 <div class="artiste-card-inner">
                     <div class="artiste-card-front">
                         <svg class="specialty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
-                        <div class="artiste-avatar" data-initials="SG" style="--a:#54265f;--b:#c23a5e;--x:88%;--y:62%"></div>
+                        <div class="artiste-avatar" data-initials="SG"></div>
                         <div class="artiste-info">
                             <h4>Sophie Gouvion</h4>
                             <div class="artiste-specialty">Peintures</div>
                         </div>
                         <span class="retourner">Découvrir</span>
                     </div>
-                    <div class="artiste-card-back" inert>
+                    <div class="artiste-card-back" data-initials="SG" inert>
                         <div class="artiste-back-content">
                             <h4>Sophie Gouvion</h4>
+                            <div class="verso-specialite">Peintures</div>
                             <div class="artiste-contact">
                                 <a href="https://sophiegouvion.wixsite.com/sophiegouvion" target="_blank" rel="noopener" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
                                         <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                    </svg><span>sophiegouvion.wixsite.com</span></a>
+                                    </svg><span>Site web</span></a>
                                 <a href="mailto:sophie.gouvion@gmail.com" class="artiste-link"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                                         <polyline points="22,6 12,13 2,6"></polyline>
-                                    </svg><span>Écrire un e-mail</span></a>
+                                    </svg><span>E-mail</span></a>
                             </div>
                         </div>
                     </div>
@@ -1262,6 +1289,6 @@
             <div class="toile-pas"><button type="button" id="toileAvant">Précédent</button><span id="toileRang"></span><button type="button" id="toileApres">Suivant</button></div>
         </div>
     </dialog>
-    <script src="script.js?v=2027-13"></script>
+    <script src="script.js?v=2027-14"></script>
 </body>
 </html>

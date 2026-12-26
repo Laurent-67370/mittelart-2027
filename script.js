@@ -511,7 +511,7 @@ document.getElementById('voirCarte').addEventListener('click', () => {
         { x: 43, y: 54, z: 36, titre: 'Les deux bras', texte: 'Au centre du tableau, les bras se croisent. Un petit sac orange y accroche la lumière, au milieu des noirs.' },
         { x: 14, y: 67, z: 44, titre: 'La valise', texte: 'Il part, ou il revient ? La valise est le seul indice, et le tableau ne donne pas la réponse.' },
         { x: 24, y: 90, z: 56, titre: 'Le sol en damier', texte: 'Les carreaux penchent et entraînent toute la scène vers la gauche. On sent presque le pas des personnages.' },
-        { x: 9, y: 96, z: 30, titre: 'La signature', texte: 'Tout en bas à gauche, deux initiales au pinceau : HH.' }
+        { x: 9, y: 96, z: 30, titre: 'La signature', texte: 'Tout en bas à gauche, deux initiales au pinceau : HH, pour Henri Husser, fondateur de Mittel’art.' }
     ];
     const $ = id => document.getElementById(id);
     const boite = $('toile'), scene = $('toileScene'), image = $('toileImage'), legende = $('toileLegende');
@@ -658,7 +658,11 @@ fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
         b.addEventListener('click', () => { montrer(n); boite.showModal(); });
         // La première œuvre d'un artiste remplace ses initiales sur sa carte
         const avatar = cartes.get(o.artiste)?.querySelector('.artiste-avatar');
-        if (avatar && !avatar.firstChild) avatar.append(Object.assign(new Image(), { src: o.image, alt: '', loading: 'lazy' }));
+        if (avatar && !avatar.firstChild) {
+            avatar.append(Object.assign(new Image(), { src: o.image, alt: '', loading: 'lazy' }));
+            cartes.get(o.artiste).classList.add('avec-photo');
+            cartes.get(o.artiste).style.setProperty('--p', `url(${new URL(o.image, document.baseURI)})`);
+        }
         return b;
     }));
     $('oeuvres').hidden = false;

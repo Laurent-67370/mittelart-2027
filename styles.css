@@ -3147,6 +3147,28 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .oeuvre-outils button[hidden] { display: none; }
 @media (max-width: 768px) { .accrochage { --h: 150px; gap: 1.6rem 1.1rem; } .accrochage button { font-size: .92rem; } .accrochage img { border-width: 5px; outline-offset: -5px; } .mur { padding: 3.4rem 1.5rem; } }
 
+/* Verso des cartes : les couleurs, les initiales et l'œuvre de chaque artiste */
+.artiste-item .artiste-card-back { justify-content: flex-start; align-items: stretch; overflow: hidden; background: linear-gradient(155deg, rgba(20, 6, 9, .16), rgba(20, 6, 9, .56)), linear-gradient(135deg, var(--a), var(--b)); }
+.artiste-item.avec-photo .artiste-card-back { background: linear-gradient(rgba(26, 6, 10, .66), rgba(26, 6, 10, .86)), var(--p) 50% 18% / cover; }
+.artiste-item .artiste-card-back::before { content: attr(data-initials); position: absolute; right: -.06em; bottom: -.3em; width: auto; height: auto; inset-inline-start: auto; top: auto; background: none; font: 700 9.5rem/1 'Playfair Display', Georgia, serif; letter-spacing: -.05em; color: rgba(255, 255, 255, .09); pointer-events: none; animation: none; }
+.artiste-item .artiste-card-back::after { display: none; }
+.artiste-back-content { position: relative; display: flex; flex-direction: column; height: 100%; text-align: left; }
+.artiste-item .artiste-back-content h4 { font-style: italic; margin-bottom: .1rem !important; text-align: left; }
+.artiste-item .artiste-card-back .artiste-link svg { width: 17px; height: 17px; flex: none; }
+.sans-lien { text-wrap: balance; }
+.verso-specialite { font-size: .88rem; font-weight: 500; color: #f8d98a; }
+.artiste-mot { margin-top: .5rem; font-size: .92rem; line-height: 1.35; color: rgba(255, 255, 255, .92); }
+.artiste-item .artiste-card-back .artiste-contact { margin-top: auto; }
+.sans-lien { text-align: left; }
+@media (max-width: 768px) {
+    .artiste-item { height: 280px; }
+    .artiste-item .artiste-card-back { padding: 1rem .8rem .8rem; }
+    .artiste-item .artiste-card-back::before { font-size: 6.8rem; }
+    .verso-specialite, .artiste-mot { font-size: .82rem; }
+    .artiste-mot { margin-top: .3rem; }
+    .artiste-item .artiste-card-back .artiste-contact { gap: .4rem; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 
