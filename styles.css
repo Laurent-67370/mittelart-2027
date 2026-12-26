@@ -3120,7 +3120,7 @@ body:has(.mobile-menu.active) .navbar :is(.mobile-toggle, .theme-toggle) { opaci
 body:has(.mobile-menu.active) .navbar { background: none; box-shadow: none; backdrop-filter: none; pointer-events: none; }
 body:has(.mobile-menu.active) .navbar .logo { background: none; -webkit-text-fill-color: #fff; color: #fff; }
 .hero-subtitle { text-wrap: balance; }
-@media (max-width: 1140px) {
+@media (max-width: 1240px) {
     .nav-links { display: none; }
     .mobile-toggle { display: flex; }
     .mobile-menu { display: block; }
