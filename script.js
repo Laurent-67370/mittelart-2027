@@ -628,6 +628,89 @@ document.getElementById('voirCarte').addEventListener('click', () => {
     boite.addEventListener('click', ev => { if (ev.target === boite) boite.close(); });
 }
 
+// ========== ARTISTES À L'HONNEUR : une ligne par semaine, changement le lundi ==========
+const HONNEUR_DEBUT = [2026, 11, 28]; // lundi 28 décembre 2026 (les mois commencent à 0)
+const HONNEUR = [
+    ['Henri Husser'],
+    ['Daniel Jung', 'Jocelyne Clerc', 'Claude Mato'],
+    ['Jean-Jacques Helwig', 'Solange Kiessling', 'Stefan Beiu'],
+    ['Victor Grusevan', 'Éliane Karakaya', 'Paul Riethmuller'],
+    ['Brigitte Di Scala', 'René Roth', 'Nicole Kopp'],
+    ['Françoise Maillet', 'Peggy Nullans', 'Roland Perret'],
+    ['Patrick Chaboud', 'Jordane Desjardins', 'Sophie Gouvion'],
+    ['Jaime Olivares', 'Anne Lombardi'],
+    ['Pierre Zanuttini', 'Liliane Frattaroli'],
+    ['Claude Bernhart', 'Théo Sauer']
+];
+const carteDe = nom => [...document.querySelectorAll('.artiste-item')].find(c => c.querySelector('h4').textContent === nom);
+const ancre = nom => 'artiste-' + nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
+
+function ouvrirCarte(carte) {
+    document.getElementById('clearSearch').click();
+    document.querySelector('.filter-btn[data-filter="all"]').click();
+    carte.scrollIntoView({ block: 'center' });
+    if (!carte.classList.contains('flipped')) setTimeout(() => carte.click(), 700);
+}
+
+async function partagerArtiste(nom) {
+    const url = shareUrl.split('#')[0] + '#' + ancre(nom);
+    const text = `${nom} expose à Mittel’art, les 6 et 7 mars 2027 à Mittelhausbergen.`;
+    try {
+        if (navigator.share) await navigator.share({ title: `${nom} à Mittel’art 2027`, text, url });
+        else { await navigator.clipboard.writeText(`${text} ${url}`); showToast('Lien copié, prêt à coller !'); }
+    } catch (e) {
+        if (e.name !== 'AbortError') showToast('Le partage n’a pas fonctionné');
+    }
+}
+
+function afficherHonneur() {
+    const [a, m, j] = HONNEUR_DEBUT, d = new Date();
+    const jours = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(a, m, j)) / 864e5);
+    const n = Math.max(0, Math.floor(jours / 7));
+    const bloc = document.getElementById('honneur');
+    bloc.hidden = n >= HONNEUR.length;
+    if (bloc.hidden) return;
+    const fin = new Date(a, m, j + 7 * n + 6);
+    document.getElementById('honneurDate').textContent = 'Jusqu’au ' + fin.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+    const suite = HONNEUR[n + 1];
+    document.getElementById('honneurSuite').textContent = suite ? 'La semaine prochaine : ' + suite.join(', ').replace(/, ([^,]*)$/, ' et $1') : '';
+    const liste = document.getElementById('honneurListe');
+    liste.classList.toggle('seul', HONNEUR[n].length === 1);
+    liste.replaceChildren(...HONNEUR[n].map(nom => {
+        const carte = carteDe(nom), el = document.createElement('article'), texte = document.createElement('div');
+        el.style.cssText = carte.style.cssText;
+        const titre = document.createElement('h4'), actions = document.createElement('div');
+        titre.textContent = nom;
+        texte.className = 'honneur-texte';
+        actions.className = 'honneur-actions';
+        const bouton = (libelle, action) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.textContent = libelle; b.setAttribute('aria-label', `${libelle} : ${nom}`);
+            b.addEventListener('click', action);
+            actions.append(b);
+        };
+        const visite = carte.querySelector('[data-visite]');
+        if (visite) bouton('Regarder son tableau', () => visite.click());
+        bouton('Voir sa carte', () => ouvrirCarte(carte));
+        bouton('Partager', () => partagerArtiste(nom));
+        texte.append(titre, carte.querySelector('.verso-specialite').cloneNode(true));
+        const mot = carte.querySelector('.artiste-mot');
+        if (mot) texte.append(mot.cloneNode(true));
+        texte.append(actions);
+        el.append(carte.querySelector('.artiste-avatar').cloneNode(true), texte);
+        return el;
+    }));
+}
+afficherHonneur();
+
+// Un lien partagé (#artiste-nom) ouvre directement la carte
+function ouvrirLienArtiste() {
+    const carte = location.hash.startsWith('#artiste-') && [...document.querySelectorAll('.artiste-item')].find(c => '#' + ancre(c.querySelector('h4').textContent) === location.hash);
+    if (carte) ouvrirCarte(carte);
+}
+window.addEventListener('load', () => setTimeout(ouvrirLienArtiste, 300));
+window.addEventListener('hashchange', ouvrirLienArtiste);
+
 // ========== MUR D'ŒUVRES : rempli depuis oeuvres.json ==========
 fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
     if (!oeuvres.length) return;
@@ -666,15 +749,13 @@ fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
         return b;
     }));
     $('oeuvres').hidden = false;
+    afficherHonneur();
     $('oeuvreAvant').addEventListener('click', () => montrer(rang - 1));
     $('oeuvreApres').addEventListener('click', () => montrer(rang + 1));
     $('oeuvreFermer').addEventListener('click', () => boite.close());
     $('oeuvreVoir').addEventListener('click', () => {
-        const c = cartes.get(oeuvres[rang].artiste);
         boite.close();
-        document.querySelector('.filter-btn[data-filter="all"]').click();
-        c.scrollIntoView({ block: 'center' });
-        if (!c.classList.contains('flipped')) setTimeout(() => c.click(), 700);
+        ouvrirCarte(cartes.get(oeuvres[rang].artiste));
     });
     boite.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') montrer(rang - 1); if (e.key === 'ArrowRight') montrer(rang + 1); });
     let debut = null;

@@ -33,6 +33,10 @@ La section reste cachée tant que `oeuvres.json` est vide. Une ligne par œuvre 
 
 La première œuvre d’un artiste remplace aussi ses initiales sur sa carte et sert de fond au verso.
 
+## Artistes à l’honneur
+
+Liste `HONNEUR` dans `script.js` : une ligne par semaine à partir de `HONNEUR_DEBUT`, changement automatique le lundi, encart masqué après la dernière. Les noms doivent être écrits comme sur les cartes. Le lien `#artiste-prenom-nom` ouvre directement une carte.
+
 ## Mot d’un artiste
 
 Sous sa spécialité, au verso de sa carte : `<p class="artiste-mot">« Une phrase sur son travail »</p>` (90 signes au plus).
