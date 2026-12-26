@@ -8,23 +8,23 @@
 <meta name="description" content="Mittel’art 2027, 15e exposition de peintures et sculptures à Mittelhausbergen. 25 artistes réunis les 6 et 7 mars 2027. Entrée libre.">
 <meta name="theme-color" content="#3a0b16">
 <!-- Adresse à adapter si le site change d’hébergement (voir README) -->
-<link rel="canonical" href="https://laurent-67370.github.io/mittelart-2027/">
+<link rel="canonical" href="https://mittelart-2027.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Mittel’art">
-<meta property="og:url" content="https://laurent-67370.github.io/mittelart-2027/">
+<meta property="og:url" content="https://mittelart-2027.netlify.app/">
 <meta property="og:title" content="Mittel’art 2027 – 15e édition">
 <meta property="og:description" content="Peintures et sculptures à Mittelhausbergen. 25 artistes réunis les 6 et 7 mars 2027. Entrée libre.">
-<meta property="og:image" content="https://laurent-67370.github.io/mittelart-2027/images/partage.jpg">
+<meta property="og:image" content="https://mittelart-2027.netlify.app/images/partage-whatsapp.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://laurent-67370.github.io/mittelart-2027/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
+{"@context":"https://schema.org","@type":"ExhibitionEvent","name":"Mittel’art 2027 – 15e édition","startDate":"2027-03-06T14:00:00+01:00","endDate":"2027-03-07T19:00:00+01:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":true,"image":"https://mittelart-2027.netlify.app/images/affiche-2027.jpg","location":{"@type":"Place","name":"Espace Sportif et Culturel","address":{"@type":"PostalAddress","streetAddress":"Rue des Jardins","postalCode":"67206","addressLocality":"Mittelhausbergen","addressCountry":"FR"}},"organizer":{"@type":"Organization","name":"Section Artistique de l’ASCH"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=2027-2">
+<link rel="stylesheet" href="styles.css?v=2027-3">
 </head>
 <body>
     <nav class="navbar" id="navbar">
@@ -1221,6 +1221,13 @@
         <div class="footer-content">
             <div class="footer-logo">MITTEL'art</div>
             <p class="footer-text">Exposition de peintures et sculptures - 15e édition</p>
+            <div class="footer-partage">
+                <p>Parlez de l’exposition autour de vous</p>
+                <button type="button" onclick="shareOn('whatsapp')">WhatsApp</button>
+                <button type="button" onclick="shareOn('facebook')">Facebook</button>
+                <button type="button" onclick="shareOn('email')">E-mail</button>
+                <button type="button" onclick="copyLink()">Copier le lien</button>
+            </div>
             <div class="footer-links">
                 <a href="#accueil" style="display: inline-flex; align-items: center; gap: 0.4rem;">
                     <svg viewBox="0 0 24 24" fill="currentColor" style="width: 16px; height: 16px;">
@@ -1296,6 +1303,6 @@
     </a>
 
 
-    <script src="script.js?v=2027-2"></script>
+    <script src="script.js?v=2027-3"></script>
 </body>
 </html>

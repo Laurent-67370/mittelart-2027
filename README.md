@@ -14,8 +14,8 @@ Site statique : aucun serveur ni étape de construction, il suffit de déposer l
 
 - **Lien d’un artiste** : dans sa carte (`artiste-item`), ajouter un `<a class="artiste-link">` dans le bloc `artiste-contact`.
 - **Photo d’œuvre** : ajouter `<img src="images/oeuvres/nom.jpg" alt="…">` à l’intérieur de son bloc `artiste-avatar`.
-- **Hébergement** : GitHub Pages, branche `main`, dossier racine. Chaque envoi sur `main` met le site à jour.
-- **Adresse du site** : remplacer `https://laurent-67370.github.io/mittelart-2027/` partout dans `index.html`. Les liens de partage suivent automatiquement.
+- **Hébergement** : Netlify (adresse principale) et GitHub Pages (copie), depuis la branche `main`. Chaque envoi sur `main` met les deux à jour.
+- **Adresse du site** : remplacer `https://mittelart-2027.netlify.app/` partout dans `index.html`. Les liens de partage suivent automatiquement.
 
 ## Livre d’or
 
