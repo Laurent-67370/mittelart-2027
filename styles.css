@@ -3203,6 +3203,10 @@ body:has(.mentions-tete) .navbar { position: absolute; }
     .honneur h4 { font-size: 1.25rem; }
 }
 
+/* Carte ouverte depuis « Voir sa carte » ou un lien partagé */
+.artiste-item { border-radius: 20px; transition: box-shadow .5s, opacity .8s ease, transform .8s ease; }
+.artiste-item.reperee { box-shadow: 0 0 0 4px #f4c542, 0 0 34px rgba(244, 197, 66, .6); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

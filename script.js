@@ -646,10 +646,24 @@ const carteDe = nom => [...document.querySelectorAll('.artiste-item')].find(c =>
 const ancre = nom => 'artiste-' + nom.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
 
 function ouvrirCarte(carte) {
-    document.getElementById('clearSearch').click();
+    // Vider la recherche sans activer le champ : sur téléphone, cela ouvrirait le clavier
+    const recherche = document.getElementById('artistSearch');
+    recherche.value = '';
     document.querySelector('.filter-btn[data-filter="all"]').click();
+    recherche.dispatchEvent(new Event('input'));
+    carte.focus({ preventScroll: true });
     carte.scrollIntoView({ block: 'center' });
-    if (!carte.classList.contains('flipped')) setTimeout(() => carte.click(), 700);
+    // Retourner la carte une fois le défilement terminé
+    let avant = null, stable = 0, tours = 0;
+    const attente = setInterval(() => {
+        stable = scrollY === avant ? stable + 1 : 0;
+        avant = scrollY;
+        if (stable < 3 && ++tours < 40) return;
+        clearInterval(attente);
+        if (!carte.classList.contains('flipped')) carte.click();
+        carte.classList.add('reperee');
+        setTimeout(() => carte.classList.remove('reperee'), 3000);
+    }, 80);
 }
 
 async function partagerArtiste(nom) {
