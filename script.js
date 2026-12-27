@@ -511,7 +511,7 @@ document.getElementById('voirCarte').addEventListener('click', () => {
         { x: 43, y: 54, z: 36, titre: 'Les deux bras', texte: 'Au centre du tableau, les bras se croisent. Un petit sac orange y accroche la lumière, au milieu des noirs.' },
         { x: 14, y: 67, z: 44, titre: 'La valise', texte: 'Il part, ou il revient ? La valise est le seul indice, et le tableau ne donne pas la réponse.' },
         { x: 24, y: 90, z: 56, titre: 'Le sol en damier', texte: 'Les carreaux penchent et entraînent toute la scène vers la gauche. On sent presque le pas des personnages.' },
-        { x: 9, y: 96, z: 30, titre: 'La signature', texte: 'Tout en bas à gauche, deux initiales au pinceau : HH, pour Henri Husser, fondateur de Mittel’art.' }
+        { x: 9, y: 96, z: 30, titre: 'La signature', texte: 'Tout en bas à gauche, deux initiales au pinceau : HH, pour Henri Husser, fondateur de Mittel’art. L’œuvre est peinte à l’acrylique sur papier torchon.' }
     ];
     const $ = id => document.getElementById(id);
     const boite = $('toile'), scene = $('toileScene'), image = $('toileImage'), legende = $('toileLegende');
