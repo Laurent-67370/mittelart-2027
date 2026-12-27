@@ -3210,6 +3210,10 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .programme-pratique { margin: 1.8rem auto 0; padding: 0 1rem; text-align: center; font-size: 1.1rem; font-weight: 500; color: #f4c542; text-wrap: balance; }
 .regard .regard-cartel { margin-top: 1.3rem; padding-left: 1rem; border-left: 2px solid #f4c542; font-size: 1rem; line-height: 1.5; }
 
+.vernissage-liens { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+.vernissage .vernissage-liens a { margin-top: 0; }
+.vernissage .vernissage-liens .contour { background: rgba(42, 8, 16, .45); color: #fff; border: 1px solid rgba(255, 255, 255, .6); }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 
