@@ -95,7 +95,7 @@ setInterval(updateCountdown, 1000);
 const eventDetails = {
     title: "Mittel'art 2027 - Exposition Peintures & Sculptures",
     description: "15e édition de l'exposition Mittel'art à Mittelhausbergen. Peintures et sculptures d'artistes régionaux.",
-    location: "Centre Sportif et Culturel, Rue des Jardins, 67206 Mittelhausbergen",
+    location: "Espace Sportif et Culturel, Rue des Jardins, 67206 Mittelhausbergen",
     startDate: "2027-03-06",
     startTime: "14:00",
     endDate: "2027-03-07",
@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', initSearch);
 document.getElementById('voirCarte').addEventListener('click', () => {
     const cadre = document.createElement('iframe');
     cadre.src = 'https://maps.google.com/maps?q=Espace+Sportif+et+Culturel+Mittelhausbergen&t=&z=15&ie=UTF8&iwloc=&output=embed';
-    cadre.title = 'Carte : Centre Sportif et Culturel de Mittelhausbergen';
+    cadre.title = 'Carte : Espace Sportif et Culturel de Mittelhausbergen';
     cadre.referrerPolicy = 'no-referrer-when-downgrade';
     document.getElementById('carte').replaceChildren(cadre);
 });
