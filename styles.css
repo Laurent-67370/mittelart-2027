@@ -3214,6 +3214,10 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .vernissage .vernissage-liens a { margin-top: 0; }
 .vernissage .vernissage-liens .contour { background: rgba(42, 8, 16, .45); color: #fff; border: 1px solid rgba(255, 255, 255, .6); }
 
+.regard-mot { margin: 1.3rem 0 0; font: italic 500 1.45rem/1.35 'Playfair Display', Georgia, serif; color: #f4c542; text-wrap: balance; }
+
+@media (max-width: 768px) { .artiste-item[data-specialty] .artiste-mot { font-size: .78rem; line-height: 1.2; margin-top: .2rem; } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

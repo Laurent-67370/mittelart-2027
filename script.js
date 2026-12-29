@@ -95,7 +95,7 @@ setInterval(updateCountdown, 1000);
 const eventDetails = {
     title: "Mittel'art 2027 - Exposition Peintures & Sculptures",
     description: "15e édition de l'exposition Mittel'art à Mittelhausbergen. Peintures et sculptures d'artistes régionaux.",
-    location: "Espace Sportif et Culturel, Rue des Jardins, 67206 Mittelhausbergen",
+    location: "Centre Sportif et Culturel, Rue des Jardins, 67206 Mittelhausbergen",
     startDate: "2027-03-06",
     startTime: "14:00",
     endDate: "2027-03-07",
@@ -469,7 +469,7 @@ document.addEventListener('DOMContentLoaded', initSearch);
 document.getElementById('voirCarte').addEventListener('click', () => {
     const cadre = document.createElement('iframe');
     cadre.src = 'https://maps.google.com/maps?q=Espace+Sportif+et+Culturel+Mittelhausbergen&t=&z=15&ie=UTF8&iwloc=&output=embed';
-    cadre.title = 'Carte : Espace Sportif et Culturel de Mittelhausbergen';
+    cadre.title = 'Carte : Centre Sportif et Culturel de Mittelhausbergen';
     cadre.referrerPolicy = 'no-referrer-when-downgrade';
     document.getElementById('carte').replaceChildren(cadre);
 });
@@ -504,7 +504,7 @@ document.getElementById('voirCarte').addEventListener('click', () => {
 {
     // x, y : centre du détail ; z : part de la largeur du tableau à montrer (en %)
     const visite = [
-        { x: 50, y: 50, z: 100, titre: 'La scène', texte: 'Un couple élégant, vu de dos, s’éloigne bras dessus bras dessous. Nous ne verrons pas leurs visages : à chacun d’imaginer la suite.' },
+        { x: 50, y: 50, z: 100, titre: 'La scène', texte: 'Un couple élégant, vu de dos, s’éloigne bras dessus bras dessous. Rencontre, rendez-vous, invitation ? « À chacun son scénario », répond Henri Husser.' },
         { x: 26, y: 9, z: 52, titre: 'Les lampes', texte: 'Quatre lampes jaunes, de plus en plus petites. Elles suffisent à creuser la profondeur de la salle.' },
         { x: 60, y: 20, z: 48, titre: 'Le chapeau noir', texte: 'Une grande forme noire, presque sans détail, posée sur le rouge le plus vif du tableau. L’œil y revient toujours.' },
         { x: 61, y: 37, z: 42, titre: 'La robe', texte: 'Des taches rouges et violettes qui se fondent les unes dans les autres. De près, ce sont des touches de couleur ; de loin, un tissu à fleurs.' },
