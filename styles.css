@@ -3218,6 +3218,9 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 
 @media (max-width: 768px) { .artiste-item[data-specialty] .artiste-mot { font-size: .78rem; line-height: 1.2; margin-top: .2rem; } }
 
+.artiste-item[data-specialty="textile"] .specialty-icon { color: #d9a5d6; }
+.artiste-item[data-specialty="textile"] .artiste-card-front { border-left: 4px solid #d9a5d6; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

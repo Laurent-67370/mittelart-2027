@@ -336,8 +336,8 @@ function initFilters() {
                 if (filterValue === 'all') {
                     shouldShow = true;
                 } else if (filterValue === 'autre') {
-                    // Le filtre "autre" regroupe : mixed, photo, verrier
-                    if (['photo', 'verrier'].includes(specialty)) {
+                    // Le filtre "autre" regroupe : photo, verrier, textile
+                    if (['photo', 'verrier', 'textile'].includes(specialty)) {
                         shouldShow = true;
                     }
                 } else {
@@ -397,7 +397,7 @@ function initSearch() {
             if (filterValue === 'all') {
                 matchesFilter = true;
             } else if (filterValue === 'autre') {
-                matchesFilter = ['photo', 'verrier'].includes(specialty);
+                matchesFilter = ['photo', 'verrier', 'textile'].includes(specialty);
             } else {
                 matchesFilter = (specialty === filterValue || specialty === 'mixed');
             }
