@@ -31,6 +31,8 @@ La section reste cachée tant que `oeuvres.json` est vide. Une ligne par œuvre 
 ]
 ```
 
+Avec un seul artiste, les œuvres forment un mur. Dès le deuxième, la page passe toute seule en salles : une par artiste, adresse `#salle-prenom-nom`. Ajouter `"provisoire": true` tant que le titre n’est pas confirmé, et `"description"` pour les personnes malvoyantes.
+
 La première œuvre d’un artiste remplace aussi ses initiales sur sa carte et sert de fond au verso.
 
 ## Artistes à l’honneur

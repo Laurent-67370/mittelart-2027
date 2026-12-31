@@ -3140,7 +3140,7 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .oeuvre img { flex: 0 1 auto; min-height: 0; max-width: 100%; width: auto; height: auto; object-fit: contain; }
 .oeuvre figcaption { flex: none; display: grid; gap: .1rem; text-align: center; }
 .oeuvre figcaption strong { font: italic 600 1.45rem/1.25 'Playfair Display', Georgia, serif; color: #f4c542; }
-.oeuvre figcaption span:last-child { font-size: .95rem; color: rgba(255, 255, 255, .8); min-height: 1.4em; }
+.oeuvre figcaption :is(#oeuvreFiche, #oeuvreRang) { font-size: .95rem; color: rgba(255, 255, 255, .8); min-height: 1.4em; }
 .oeuvre-outils { display: flex; justify-content: center; gap: .6rem; }
 .oeuvre-outils button { min-height: 48px; min-width: 48px; padding: .5rem 1.1rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .5); background: none; color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
 .oeuvre-outils button[hidden] { display: none; }
@@ -3224,6 +3224,33 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 
 /* Tous les tableaux à la même hauteur ; cadre doré la nuit, sinon il se perd dans le fond */
 [data-theme="dark"] .accrochage img { border-color: #a8813a; outline-color: rgba(30, 10, 8, .55); }
+
+/* Salles des artistes */
+.mur { padding-top: 7rem; }
+.mur [hidden] { display: none; }
+.accrochage button:focus-visible { outline: 3px solid #c4302c; outline-offset: 5px; }
+.accrochage small { font-size: .95rem; color: var(--text-secondary); }
+.accrochage .porte strong { font: 600 1.2rem/1.25 'Playfair Display', Georgia, serif; }
+.salles-filtres { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: -1rem 0 2.4rem; }
+.salles-filtres button, .salle-actions > *, .salle-suite a { display: inline-flex; align-items: center; min-height: 46px; padding: .5rem 1.3rem; border-radius: 50px; border: 1px solid rgba(140, 29, 47, .35); background: none; color: #8c1d2f; font: 600 .98rem Outfit, sans-serif; text-decoration: none; cursor: pointer; transition: background .25s, color .25s; }
+:is(.salles-filtres button, .salle-actions > *, .salle-suite a):hover, .salles-filtres button[aria-pressed="true"] { background: #8c1d2f; color: #fff; }
+.salle-tete { max-width: 760px; margin: 0 auto 2.8rem; text-align: center; outline: none; }
+.salle-tete h2 { font: 600 clamp(2.1rem, 5vw, 3.2rem)/1.12 'Playfair Display', Georgia, serif; color: var(--text-primary); }
+.salle-tete p { margin-top: .5rem; font-size: 1.1rem; color: var(--text-secondary); }
+.salle-tete blockquote { margin: 1rem 0 0; font: italic 500 1.25rem/1.4 'Playfair Display', Georgia, serif; color: #8c1d2f; text-wrap: balance; }
+.salle-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+.salle-suite { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2.8rem; }
+[data-theme="dark"] :is(.salles-filtres button, .salle-actions > *, .salle-suite a) { border-color: rgba(244, 197, 66, .45); color: #f4d58a; }
+[data-theme="dark"] :is(.salles-filtres button, .salle-actions > *, .salle-suite a):hover, [data-theme="dark"] .salles-filtres button[aria-pressed="true"] { background: #f4c542; color: #3a0b16; }
+[data-theme="dark"] .salle-tete blockquote { color: #f4c542; }
+.artiste-item .artiste-card-back .artiste-contact.serre { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.artiste-item .artiste-card-back .serre a.artiste-link { justify-content: center; text-align: center; padding: .4rem .25rem; }
+.artiste-item .artiste-card-back .serre a.artiste-link svg { display: none; }
+@media (max-width: 768px) { .mur { padding-top: 6rem; } .salle-actions > * { font-size: .92rem; padding: .5rem 1rem; } .artiste-item .artiste-card-back .serre a.artiste-link { font-size: .7rem; padding: .3rem .1rem; } .artiste-item .artiste-card-back .serre a.artiste-link span { overflow-wrap: normal; word-break: normal; } }
+
+.accrochage:has(.porte) { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); max-width: 1240px; }
+.accrochage .porte img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
+@media (max-width: 768px) { .accrochage:has(.porte) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .accrochage .porte strong { font-size: 1.08rem; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }

@@ -666,8 +666,8 @@ function ouvrirCarte(carte) {
     }, 80);
 }
 
-async function partagerArtiste(nom) {
-    const url = shareUrl.split('#')[0] + '#' + ancre(nom);
+async function partagerArtiste(nom, lien = ancre(nom)) {
+    const url = shareUrl.split('#')[0] + '#' + lien;
     const text = `${nom} expose à Mittel’art, les 6 et 7 mars 2027 à Mittelhausbergen.`;
     try {
         if (navigator.share) await navigator.share({ title: `${nom} à Mittel’art 2027`, text, url });
@@ -677,10 +677,13 @@ async function partagerArtiste(nom) {
     }
 }
 
-function afficherHonneur() {
+function semaineHonneur() {
     const [a, m, j] = HONNEUR_DEBUT, d = new Date();
-    const jours = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(a, m, j)) / 864e5);
-    const n = Math.max(0, Math.floor(jours / 7));
+    return Math.max(0, Math.floor(Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(a, m, j)) / 864e5) / 7));
+}
+
+function afficherHonneur() {
+    const [a, m, j] = HONNEUR_DEBUT, n = semaineHonneur();
     const bloc = document.getElementById('honneur');
     bloc.hidden = n >= HONNEUR.length;
     if (bloc.hidden) return;
@@ -705,6 +708,8 @@ function afficherHonneur() {
         };
         const visite = carte.querySelector('[data-visite]');
         if (visite) bouton('Regarder son tableau', () => visite.click());
+        const salle = carte.querySelector('[data-salle]');
+        if (salle) bouton('Voir ses œuvres', () => salle.click());
         bouton('Voir sa carte', () => ouvrirCarte(carte));
         bouton('Partager', () => partagerArtiste(nom));
         texte.append(titre, carte.querySelector('.verso-specialite').cloneNode(true));
@@ -725,52 +730,137 @@ function ouvrirLienArtiste() {
 window.addEventListener('load', () => setTimeout(ouvrirLienArtiste, 300));
 window.addEventListener('hashchange', ouvrirLienArtiste);
 
-// ========== MUR D'ŒUVRES : rempli depuis oeuvres.json ==========
+// ========== ŒUVRES : une salle par artiste, depuis oeuvres.json ==========
 fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
     if (!oeuvres.length) return;
     const $ = id => document.getElementById(id);
+    const creer = (balise, texte, classe) => { const e = document.createElement(balise); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; };
     const boite = $('oeuvre');
-    const cartes = new Map([...document.querySelectorAll('.artiste-item')].map(c => [c.querySelector('h4').textContent, c]));
-    const fiche = o => [o.technique, o.dimensions, o.annee].filter(Boolean).join(', ');
-    let rang = 0;
-    function montrer(n) {
-        rang = (n + oeuvres.length) % oeuvres.length;
-        const o = oeuvres[rang], i = $('oeuvreImage');
+    const lienSalle = nom => ancre(nom).replace('artiste-', 'salle-');
+    const compte = n => n + (n > 1 ? ' œuvres' : ' œuvre');
+
+    // Les salles, en commençant par les artistes à l'honneur cette semaine
+    const n = semaineHonneur() % HONNEUR.length;
+    const ordre = [...HONNEUR.slice(n), ...HONNEUR.slice(0, n)].flat();
+    const place = nom => { const i = ordre.indexOf(nom); return i < 0 ? 999 : i; };
+    const salles = [...new Set(oeuvres.map(o => o.artiste))].sort((a, b) => place(a) - place(b))
+        .map(nom => ({ nom, carte: carteDe(nom), oeuvres: oeuvres.filter(o => o.artiste === nom) }));
+    const seule = salles.length === 1;
+    let salle = salles[0], rang = 0, filtre = 'tous';
+
+    // ---------- L'œuvre en grand
+    function montrer(k) {
+        const l = salle.oeuvres;
+        rang = (k + l.length) % l.length;
+        const o = l[rang], i = $('oeuvreImage');
         i.width = o.largeur; i.height = o.hauteur;
         i.src = o.image; i.alt = o.description || `${o.titre || 'Œuvre'}, ${o.artiste}`;
         $('oeuvreTitre').textContent = o.titre || o.artiste;
         $('oeuvreArtiste').textContent = o.titre ? o.artiste : '';
-        $('oeuvreFiche').textContent = fiche(o);
-        $('oeuvreVoir').hidden = !cartes.has(o.artiste);
+        $('oeuvreFiche').textContent = [o.technique, o.dimensions, o.annee].filter(Boolean).join(', ');
+        $('oeuvreRang').textContent = l.length > 1 ? `${rang + 1} sur ${l.length}` : '';
+        $('oeuvreVoir').hidden = !salle.carte;
+        $('oeuvreAvant').hidden = $('oeuvreApres').hidden = l.length < 2;
+        new Image().src = l[(rang + 1) % l.length].image;
     }
-    $('accrochage').append(...oeuvres.map((o, n) => {
-        const b = document.createElement('button'), i = new Image(o.largeur, o.hauteur);
-        const nom = document.createElement('strong'), titre = document.createElement('span');
+    const cadre = (o, action) => {
+        const b = creer('button'), i = new Image(o.largeur, o.hauteur);
         b.type = 'button';
         b.style.setProperty('--r', o.largeur / o.hauteur);
         i.loading = 'lazy'; i.src = o.image; i.alt = o.description || '';
-        nom.textContent = o.artiste;
-        titre.textContent = o.titre || '';
-        b.append(i, nom, titre);
-        b.addEventListener('click', () => { montrer(n); boite.showModal(); });
-        // La première œuvre d'un artiste remplace ses initiales sur sa carte
-        const avatar = cartes.get(o.artiste)?.querySelector('.artiste-avatar');
-        if (avatar && !avatar.firstChild) {
-            avatar.append(Object.assign(new Image(), { src: o.image, alt: '', loading: 'lazy' }));
-            cartes.get(o.artiste).classList.add('avec-photo');
-            cartes.get(o.artiste).style.setProperty('--p', `url(${new URL(o.image, document.baseURI)})`);
-        }
+        b.append(i);
+        b.addEventListener('click', action);
         return b;
-    }));
+    };
+
+    // ---------- L'entrée : une œuvre par artiste
+    const familles = { peinture: 'Peintures', sculpture: 'Sculptures', autre: 'Autres techniques' };
+    const famille = s => { const t = s.carte?.dataset.specialty; return t === 'mixed' ? ['peinture', 'sculpture'] : [familles[t] ? t : 'autre']; };
+    function entree() {
+        $('murTitre').hidden = false;
+        $('murIntro').textContent = 'Choisissez un artiste pour entrer dans sa salle.';
+        $('salleTete').hidden = $('salleSuite').hidden = $('murNote').hidden = true;
+        const presentes = Object.keys(familles).filter(f => salles.some(s => famille(s).includes(f)));
+        $('sallesFiltres').hidden = salles.length < 4 || presentes.length < 2;
+        $('sallesFiltres').replaceChildren(...['tous', ...presentes].map(f => {
+            const b = creer('button', familles[f] || 'Tous');
+            b.type = 'button'; b.setAttribute('aria-pressed', f === filtre);
+            b.addEventListener('click', () => { filtre = f; entree(); $('sallesFiltres').querySelector('[aria-pressed="true"]').focus(); });
+            return b;
+        }));
+        $('accrochage').replaceChildren(...salles.filter(s => filtre === 'tous' || famille(s).includes(filtre)).map(s => {
+            const b = cadre(s.oeuvres[0], () => { location.hash = lienSalle(s.nom); });
+            b.classList.add('porte');
+            b.append(creer('strong', s.nom), creer('small', compte(s.oeuvres.length)));
+            return b;
+        }));
+    }
+
+    // ---------- Une salle
+    function entrer(s) {
+        salle = s;
+        $('accrochage').replaceChildren(...s.oeuvres.map((o, k) => {
+            const b = cadre(o, () => { montrer(k); boite.showModal(); });
+            if (o.titre) b.append(creer('span', o.titre)); else b.setAttribute('aria-label', o.description || `Œuvre ${k + 1}, ${o.artiste}`);
+            return b;
+        }));
+        $('murNote').hidden = !s.oeuvres.some(o => o.provisoire);
+        $('sallesFiltres').hidden = true;
+        $('murTitre').hidden = !seule;
+        $('salleTete').hidden = $('salleSuite').hidden = seule;
+        if (seule) { $('murIntro').textContent = `Pour commencer, les œuvres de ${s.nom}. Touchez une œuvre pour la voir en grand.`; return; }
+        const lien = (texte, cible) => { const a = creer('a', texte); a.href = '#' + cible; return a; };
+        const actions = creer('div', '', 'salle-actions'), mot = s.carte?.querySelector('.artiste-mot');
+        const bouton = (texte, action) => { const b = creer('button', texte); b.type = 'button'; b.addEventListener('click', action); actions.append(b); };
+        actions.append(lien('← Toutes les salles', 'oeuvres'));
+        if (s.carte) bouton('Voir sa carte', () => ouvrirCarte(s.carte));
+        bouton('Partager cette salle', () => partagerArtiste(s.nom, lienSalle(s.nom)));
+        const technique = s.carte?.querySelector('.verso-specialite').textContent;
+        $('salleTete').replaceChildren(creer('h2', s.nom), creer('p', [technique, compte(s.oeuvres.length)].filter(Boolean).join(', ')), ...(mot ? [creer('blockquote', mot.textContent)] : []), actions);
+        const k = salles.indexOf(s), avant = salles[(k + salles.length - 1) % salles.length], apres = salles[(k + 1) % salles.length];
+        $('salleSuite').replaceChildren(...(avant === apres ? [] : [lien('← ' + avant.nom, lienSalle(avant.nom))]), lien(apres.nom + ' →', lienSalle(apres.nom)));
+    }
+
+    // ---------- Adresses : #oeuvres et #salle-prenom-nom (le bouton Retour du téléphone fonctionne)
+    function suivreAdresse() {
+        const h = location.hash.slice(1), s = salles.find(x => lienSalle(x.nom) === h);
+        if (!s && h !== 'oeuvres') return;
+        if (s) entrer(s); else if (!seule) entree();
+        $('oeuvres').scrollIntoView();
+        if (s && !seule) $('salleTete').focus({ preventScroll: true });
+    }
+    if (seule) entrer(salle); else entree();
     $('oeuvres').hidden = false;
+    window.addEventListener('hashchange', suivreAdresse);
+    document.addEventListener('click', e => { // le lien de la salle déjà affichée ne change pas l'adresse
+        const a = e.target.closest('a[href^="#salle-"], a[href="#oeuvres"]');
+        if (a && a.getAttribute('href') === location.hash) suivreAdresse();
+    });
+
+    // ---------- Les cartes des artistes : photo au recto, « Ses œuvres » au verso
+    salles.forEach(s => {
+        if (!s.carte) return;
+        const avatar = s.carte.querySelector('.artiste-avatar'), o = s.oeuvres[0];
+        if (!avatar.firstChild) {
+            avatar.append(Object.assign(new Image(), { src: o.image, alt: '', loading: 'lazy' }));
+            s.carte.classList.add('avec-photo');
+            s.carte.style.setProperty('--p', `url(${new URL(o.image, document.baseURI)})`);
+        }
+        const verso = s.carte.querySelector('.artiste-contact'), a = creer('a', '', 'artiste-link');
+        a.href = '#' + lienSalle(s.nom); a.dataset.salle = '';
+        a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h10v6H7z"/></svg>';
+        a.append(creer('span', 'Ses œuvres'));
+        verso.querySelector('.sans-lien')?.remove();
+        verso.prepend(a);
+        verso.classList.toggle('serre', verso.querySelectorAll('.artiste-link').length > 3);
+    });
     afficherHonneur();
+    if (/^#(oeuvres|salle-)/.test(location.hash)) setTimeout(suivreAdresse, 350);
+
     $('oeuvreAvant').addEventListener('click', () => montrer(rang - 1));
     $('oeuvreApres').addEventListener('click', () => montrer(rang + 1));
     $('oeuvreFermer').addEventListener('click', () => boite.close());
-    $('oeuvreVoir').addEventListener('click', () => {
-        boite.close();
-        ouvrirCarte(cartes.get(oeuvres[rang].artiste));
-    });
+    $('oeuvreVoir').addEventListener('click', () => { boite.close(); ouvrirCarte(salle.carte); });
     boite.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') montrer(rang - 1); if (e.key === 'ArrowRight') montrer(rang + 1); });
     let debut = null;
     boite.addEventListener('touchstart', e => { debut = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
