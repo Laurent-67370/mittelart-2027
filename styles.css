@@ -3252,6 +3252,9 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .accrochage .porte img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
 @media (max-width: 768px) { .accrochage:has(.porte) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .accrochage .porte strong { font-size: 1.08rem; } }
 
+.guestbook-question { margin-top: 1.6rem; font-size: 1.12rem; color: #fff; }
+.guestbook-question a { font-weight: 600; color: #f4c542; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 
