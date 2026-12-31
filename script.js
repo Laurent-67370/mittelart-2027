@@ -834,7 +834,9 @@ fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
     window.addEventListener('hashchange', suivreAdresse);
     document.addEventListener('click', e => { // le lien de la salle déjà affichée ne change pas l'adresse
         const a = e.target.closest('a[href^="#salle-"], a[href="#oeuvres"]');
-        if (a && a.getAttribute('href') === location.hash) suivreAdresse();
+        if (!a) return;
+        if (a.getAttribute('href') === location.hash) suivreAdresse();
+        else if (e.defaultPrevented) location.hash = a.getAttribute('href'); // lien « Œuvres » du menu : retour à l'entrée
     });
 
     // ---------- Les cartes des artistes : photo au recto, « Ses œuvres » au verso
