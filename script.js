@@ -737,9 +737,9 @@ fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
         rang = (n + oeuvres.length) % oeuvres.length;
         const o = oeuvres[rang], i = $('oeuvreImage');
         i.width = o.largeur; i.height = o.hauteur;
-        i.src = o.image; i.alt = `${o.titre || 'Œuvre'}, ${o.artiste}`;
-        $('oeuvreTitre').textContent = o.titre || 'Sans titre';
-        $('oeuvreArtiste').textContent = o.artiste;
+        i.src = o.image; i.alt = o.description || `${o.titre || 'Œuvre'}, ${o.artiste}`;
+        $('oeuvreTitre').textContent = o.titre || o.artiste;
+        $('oeuvreArtiste').textContent = o.titre ? o.artiste : '';
         $('oeuvreFiche').textContent = fiche(o);
         $('oeuvreVoir').hidden = !cartes.has(o.artiste);
     }
@@ -748,9 +748,9 @@ fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
         const nom = document.createElement('strong'), titre = document.createElement('span');
         b.type = 'button';
         b.style.setProperty('--r', o.largeur / o.hauteur);
-        i.loading = 'lazy'; i.src = o.image; i.alt = '';
+        i.loading = 'lazy'; i.src = o.image; i.alt = o.description || '';
         nom.textContent = o.artiste;
-        titre.textContent = o.titre || 'Sans titre';
+        titre.textContent = o.titre || '';
         b.append(i, nom, titre);
         b.addEventListener('click', () => { montrer(n); boite.showModal(); });
         // La première œuvre d'un artiste remplace ses initiales sur sa carte
