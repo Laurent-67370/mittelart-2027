@@ -3125,9 +3125,8 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .mur[hidden] { display: none; }
 [data-theme="dark"] .mur { background: linear-gradient(#2c191b, #1f1011); }
 [data-theme="dark"] .mur .section-title { color: #faf7f5; }
-.accrochage { --h: 270px; display: flex; flex-wrap: wrap; gap: 2.4rem 2.2rem; max-width: 1400px; margin: 0 auto; }
-.accrochage::after { content: ''; flex: 1e4 1 0; }
-.accrochage button { flex: var(--r) 1 calc(var(--h) * var(--r)); max-width: calc(var(--h) * var(--r) * 1.45); min-width: 0; padding: 0; border: 0; background: none; color: var(--text-primary); font: 400 1rem/1.35 Outfit, sans-serif; text-align: left; cursor: pointer; }
+.accrochage { --h: 310px; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4rem 2.2rem; max-width: 1400px; margin: 0 auto; }
+.accrochage button { flex: 0 1 calc(var(--h) * var(--r)); min-width: 0; padding: 0; border: 0; background: none; color: var(--text-primary); font: 400 1rem/1.35 Outfit, sans-serif; text-align: left; cursor: pointer; }
 .accrochage img { display: block; width: 100%; height: auto; margin-bottom: .8rem; border: 7px solid #211312; outline: 1px solid rgba(255, 255, 255, .16); outline-offset: -7px; box-shadow: 0 16px 26px -8px rgba(40, 14, 12, .5); transition: transform .4s ease, box-shadow .4s ease; }
 .accrochage button:hover img { transform: translateY(-4px); box-shadow: 0 24px 34px -10px rgba(40, 14, 12, .55); }
 .accrochage strong { display: block; font-weight: 600; }
@@ -3145,7 +3144,7 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .oeuvre-outils { display: flex; justify-content: center; gap: .6rem; }
 .oeuvre-outils button { min-height: 48px; min-width: 48px; padding: .5rem 1.1rem; border-radius: 50px; border: 1px solid rgba(255, 255, 255, .5); background: none; color: #fff; font: 600 1rem Outfit, sans-serif; cursor: pointer; }
 .oeuvre-outils button[hidden] { display: none; }
-@media (max-width: 768px) { .accrochage { --h: 150px; gap: 1.6rem 1.1rem; } .accrochage button { font-size: .92rem; } .accrochage img { border-width: 5px; outline-offset: -5px; } .mur { padding: 3.4rem 1.5rem; } }
+@media (max-width: 768px) { .accrochage { --h: 205px; gap: 1.6rem 1.1rem; } .accrochage button { font-size: .92rem; } .accrochage img { border-width: 5px; outline-offset: -5px; } .mur { padding: 3.4rem 1.5rem; } }
 
 /* Verso des cartes : les couleurs, les initiales et l'œuvre de chaque artiste */
 .artiste-item .artiste-card-back { justify-content: flex-start; align-items: stretch; overflow: hidden; background: linear-gradient(155deg, rgba(20, 6, 9, .16), rgba(20, 6, 9, .56)), linear-gradient(135deg, var(--a), var(--b)); }
@@ -3222,6 +3221,9 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .artiste-item[data-specialty="textile"] .artiste-card-front { border-left: 4px solid #d9a5d6; }
 
 .mur-note { margin: 1.6rem auto 0; padding: 0 1rem; text-align: center; font-size: .95rem; opacity: .75; }
+
+/* Tous les tableaux à la même hauteur ; cadre doré la nuit, sinon il se perd dans le fond */
+[data-theme="dark"] .accrochage img { border-color: #a8813a; outline-color: rgba(30, 10, 8, .55); }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
