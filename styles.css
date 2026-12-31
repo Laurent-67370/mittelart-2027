@@ -3266,7 +3266,7 @@ section.guestbook { padding-top: 72vw; background: linear-gradient(rgba(42, 8, 1
     .guestbook-content { max-width: 640px; margin: 0 max(3vw, calc(50vw - 660px)) 0 auto; }
 }
 
-@media (max-width: 365px) { .artiste-card-back[data-initials="SB"] .artiste-back-content .artiste-contact { gap: .25rem; } .artiste-card-back[data-initials="SB"] .artiste-back-content a.artiste-link { font-size: .72rem; letter-spacing: -.02em; padding-block: .2rem; min-height: 36px; } }
+@media (max-width: 365px) { .artiste-card-back:is([data-initials="SB"], [data-initials="FM"]) .artiste-back-content .artiste-contact { gap: .25rem; } .artiste-card-back:is([data-initials="SB"], [data-initials="FM"]) .artiste-back-content a.artiste-link { font-size: .72rem; letter-spacing: -.02em; padding-block: .2rem; min-height: 36px; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
