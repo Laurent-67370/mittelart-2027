@@ -3255,6 +3255,17 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .guestbook-question { margin-top: 1.6rem; font-size: 1.12rem; color: #fff; }
 .guestbook-question a { font-weight: 600; color: #f4c542; }
 
+/* Une œuvre différente à chaque étape de la page */
+.vernissage { grid-template-columns: 1fr; gap: 1rem; padding: 2.6rem 48% 2.6rem 3rem; background: linear-gradient(90deg, #4a0f1c 52%, rgba(74, 15, 28, .5) 62%, rgba(74, 15, 28, 0) 74%), url(images/oeuvres/henri-husser-choucroute.webp) 100% 40% / 50% auto no-repeat #4a0f1c; }
+section.guestbook { padding-top: 72vw; background: linear-gradient(rgba(42, 8, 16, 0) 50vw, #2a0810 74vw), url(images/oeuvres/henri-husser-venise.webp) 50% -18vw / 100% auto no-repeat #2a0810; }
+@media (max-width: 900px) {
+    .vernissage { padding: min(64vw, 440px) 1.6rem 2rem; background: linear-gradient(rgba(74, 15, 28, 0) min(42vw, 290px), #4a0f1c min(62vw, 428px)), url(images/oeuvres/henri-husser-choucroute.webp) 50% -38vw / 100% auto no-repeat #4a0f1c; }
+}
+@media (min-width: 1100px) {
+    section.guestbook { padding-top: 6rem; background: linear-gradient(90deg, rgba(42, 8, 16, 0) 26%, rgba(42, 8, 16, .75) 40%, #2a0810 49%), linear-gradient(rgba(42, 8, 16, 0) 38vw, #2a0810 64vw), url(images/oeuvres/henri-husser-venise.webp) 0 0 / 50% auto no-repeat #2a0810; }
+    .guestbook-content { max-width: 640px; margin: 0 max(3vw, calc(50vw - 660px)) 0 auto; }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

@@ -46,3 +46,7 @@ Sous sa spécialité, au verso de sa carte : `<p class="artiste-mot">« Une phra
 ## Livre d’or
 
 Le formulaire utilise un petit service PHP hébergé à part, à l’adresse indiquée par `LIVRE_OR` dans `script.js`. Chaque message est validé par e-mail avant d’apparaître. Si le service ne répond pas, le formulaire prépare un e-mail à la place.
+
+## Tableaux servant de décor
+
+Vernissage, livre d’or : images de fond dans `styles.css` (bloc « Une œuvre différente à chaque étape de la page »). Encart « À l’honneur » : `HONNEUR_IMAGES` dans `script.js`. Ailleurs, le décor reste le tableau de l’affiche.

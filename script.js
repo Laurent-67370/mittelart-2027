@@ -211,7 +211,6 @@ function initScrollAnimations() {
         { selector: '.contact-card', class: 'scroll-animate' },
         { selector: '.retour-card', class: 'scroll-animate' },
         { selector: '.founder-section', class: 'scroll-animate' },
-        { selector: '.artistes-stats .stat-category', class: 'scroll-animate-scale' },
         { selector: '.artiste-item', class: 'scroll-animate-scale' }
     ];
 
@@ -677,6 +676,10 @@ async function partagerArtiste(nom, lien = ancre(nom)) {
     }
 }
 
+// Œuvre montrée dans l'encart à la place de l'image de la carte (facultatif) : fichier, cadrage
+const HONNEUR_IMAGES = {
+    'Henri Husser': ['images/oeuvres/henri-husser-cirque.webp', '50% 0']
+};
 function semaineHonneur() {
     const [a, m, j] = HONNEUR_DEBUT, d = new Date();
     return Math.max(0, Math.floor(Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(a, m, j)) / 864e5) / 7));
@@ -707,7 +710,7 @@ function afficherHonneur() {
             actions.append(b);
         };
         const visite = carte.querySelector('[data-visite]');
-        if (visite) bouton('Regarder son tableau', () => visite.click());
+        if (visite) bouton('Le tableau de l’affiche', () => visite.click());
         const salle = carte.querySelector('[data-salle]');
         if (salle) bouton('Voir ses œuvres', () => salle.click());
         bouton('Voir sa carte', () => ouvrirCarte(carte));
@@ -716,7 +719,13 @@ function afficherHonneur() {
         const mot = carte.querySelector('.artiste-mot');
         if (mot) texte.append(mot.cloneNode(true));
         texte.append(actions);
-        el.append(carte.querySelector('.artiste-avatar').cloneNode(true), texte);
+        const avatar = carte.querySelector('.artiste-avatar').cloneNode(true), image = HONNEUR_IMAGES[nom];
+        if (image) {
+            const img = avatar.querySelector('img') || document.createElement('img');
+            img.src = image[0]; img.alt = ''; img.style.objectPosition = image[1];
+            avatar.replaceChildren(img);
+        }
+        el.append(avatar, texte);
         return el;
     }));
 }
