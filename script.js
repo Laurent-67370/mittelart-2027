@@ -740,9 +740,21 @@ window.addEventListener('load', () => setTimeout(ouvrirLienArtiste, 300));
 window.addEventListener('hashchange', ouvrirLienArtiste);
 
 // ========== ŒUVRES : une salle par artiste, depuis oeuvres.json ==========
-fetch('oeuvres.json').then(r => r.json()).then(oeuvres => {
-    if (!oeuvres.length) return;
+// S'y ajoutent les photos déposées par les artistes et validées par Henri (service à part, lu à chaque visite)
+const DEPOT = 'https://lhusser.fr/mittelart-photos/';
+const deposees = fetch(DEPOT + 'oeuvres.php', { signal: AbortSignal.timeout?.(5000) }).then(r => r.json()).then(j => { if (!j.ok) throw 0; return j; }).catch(() => null);
+Promise.all([fetch('oeuvres.json').then(r => r.json()), deposees]).then(([oeuvres, depot]) => {
     const $ = id => document.getElementById(id);
+    if (depot) {
+        oeuvres.push(...depot.oeuvres.filter(o => carteDe(o.artiste)));
+        document.querySelectorAll('.deposer').forEach(e => { e.hidden = false; });
+        for (const nom in depot.phrases) {
+            const verso = carteDe(nom)?.querySelector('.verso-specialite'); if (!verso) continue;
+            const mot = verso.parentNode.querySelector('.artiste-mot') || verso.parentNode.insertBefore(document.createElement('p'), verso.nextSibling);
+            mot.className = 'artiste-mot'; mot.textContent = `« ${depot.phrases[nom]} »`;
+        }
+    }
+    if (!oeuvres.length) return;
     const creer = (balise, texte, classe) => { const e = document.createElement(balise); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; };
     const boite = $('oeuvre');
     const lienSalle = nom => ancre(nom).replace('artiste-', 'salle-');

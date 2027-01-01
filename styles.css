@@ -3268,6 +3268,11 @@ section.guestbook { padding-top: 72vw; background: linear-gradient(rgba(42, 8, 1
 
 @media (max-width: 365px) { .artiste-card-back:is([data-initials="SB"], [data-initials="FM"]) .artiste-back-content .artiste-contact { gap: .25rem; } .artiste-card-back:is([data-initials="SB"], [data-initials="FM"]) .artiste-back-content a.artiste-link { font-size: .72rem; letter-spacing: -.02em; padding-block: .2rem; min-height: 36px; } }
 
+.honneur .artiste-avatar img { object-position: 50% 18%; }
+.deposer { margin-top: 2.4rem; text-align: center; }
+.deposer a { color: #8c1d2f; font-weight: 600; display: inline-block; padding: .6rem 0; }
+[data-theme="dark"] .deposer a { color: #f4c542; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 .action-btn, .calendar-option, .share-option, .btn, .filter-btn { font-family: inherit; }
 

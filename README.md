@@ -50,3 +50,7 @@ Le formulaire utilise un petit service PHP hébergé à part, à l’adresse ind
 ## Tableaux servant de décor
 
 Vernissage, livre d’or : images de fond dans `styles.css` (bloc « Une œuvre différente à chaque étape de la page »). Encart « À l’honneur » : `HONNEUR_IMAGES` dans `script.js`. Ailleurs, le décor reste le tableau de l’affiche.
+
+## Photos déposées par les artistes
+
+Service PHP à part, `https://lhusser.fr/mittelart-photos/` : chaque artiste a un lien personnel, Henri valide, puis le site lit `oeuvres.php` à chaque visite et ajoute ces photos à celles de `oeuvres.json`. Si le service ne répond pas, seules les œuvres de `oeuvres.json` s’affichent.
