@@ -3248,7 +3248,7 @@ body:has(.mentions-tete) .navbar { position: absolute; }
 .artiste-item .artiste-card-back .serre a.artiste-link svg { display: none; }
 @media (max-width: 768px) { .mur { padding-top: 6rem; } .salle-actions > * { font-size: .92rem; padding: .5rem 1rem; } .artiste-item .artiste-card-back .serre a.artiste-link { font-size: .7rem; padding: .3rem .1rem; } .artiste-item .artiste-card-back .serre a.artiste-link span { overflow-wrap: normal; word-break: normal; } }
 
-.accrochage:has(.porte) { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); max-width: 1240px; }
+.accrochage:has(.porte) { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 225px)); justify-content: center; max-width: 1240px; }
 .accrochage .porte img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; }
 @media (max-width: 768px) { .accrochage:has(.porte) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .accrochage .porte strong { font-size: 1.08rem; } }
 

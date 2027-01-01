@@ -740,18 +740,31 @@ window.addEventListener('load', () => setTimeout(ouvrirLienArtiste, 300));
 window.addEventListener('hashchange', ouvrirLienArtiste);
 
 // ========== ŒUVRES : une salle par artiste, depuis oeuvres.json ==========
+// Présentation homogène des textes saisis par les artistes : seul l'affichage change, leur saisie reste intacte.
+// Un titre tout en majuscules perd ses accents et ses noms propres : on les rétablit ici.
+const TITRES = { 'REALITE AMUSANTE': 'Réalité amusante' };
+function soigner(t) {
+    t = (t || '').trim().replace(/\s+/g, ' ').replace(/'/g, '’').replace(/’ (?=\p{L})/gu, '’').replace(/(c|s|ch|m)oeur/gi, '$1œur').replace(/oeuvre/g, 'œuvre')
+        .replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+    if (/\p{L}{2}/u.test(t) && t === t.toUpperCase()) t = t.toLowerCase();
+    return t.charAt(0).toUpperCase() + t.slice(1);
+}
+function presenter(o) {
+    const d = (o.dimensions || '').match(/^\s*(\d+(?:[.,]\d+)?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(?:cms?)?[\s.;]*$/i);
+    return { ...o, titre: TITRES[(o.titre || '').trim()] || soigner(o.titre), technique: soigner(o.technique), dimensions: d ? `${d[1]} × ${d[2]} cm` : (o.dimensions || '').trim() };
+}
 // S'y ajoutent les photos déposées par les artistes et validées par Henri (service à part, lu à chaque visite)
 const DEPOT = 'https://lhusser.fr/mittelart-photos/';
 const deposees = fetch(DEPOT + 'oeuvres.php', { signal: AbortSignal.timeout?.(5000) }).then(r => r.json()).then(j => { if (!j.ok) throw 0; return j; }).catch(() => null);
 Promise.all([fetch('oeuvres.json').then(r => r.json()), deposees]).then(([oeuvres, depot]) => {
     const $ = id => document.getElementById(id);
     if (depot) {
-        oeuvres.push(...depot.oeuvres.filter(o => carteDe(o.artiste)));
+        oeuvres.push(...depot.oeuvres.filter(o => carteDe(o.artiste)).map(presenter));
         document.querySelectorAll('.deposer').forEach(e => { e.hidden = false; });
         for (const nom in depot.phrases) {
             const verso = carteDe(nom)?.querySelector('.verso-specialite'); if (!verso) continue;
             const mot = verso.parentNode.querySelector('.artiste-mot') || verso.parentNode.insertBefore(document.createElement('p'), verso.nextSibling);
-            mot.className = 'artiste-mot'; mot.textContent = `« ${depot.phrases[nom]} »`;
+            mot.className = 'artiste-mot'; mot.textContent = `«\u00a0${soigner(depot.phrases[nom])}\u00a0»`;
         }
     }
     if (!oeuvres.length) return;
