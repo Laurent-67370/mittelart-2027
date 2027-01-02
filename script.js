@@ -757,7 +757,7 @@ function soigner(t) {
 }
 function presenter(o) {
     const taille = (o.dimensions || '').trim(), n = '\\d+(?:[.,]\\d+)?';
-    const mesure = new RegExp(`^${n}(\\s*[x×*]\\s*${n}){1,2}\\s*(cms?)?[\\s.;]*$`, 'i').test(taille);
+    const mesure = new RegExp(`^${n}(\\s*[x×*/]\\s*${n}){1,2}\\s*(cms?)?[\\s.;]*$`, 'i').test(taille);
     return { ...o, titre: TITRES[(o.titre || '').trim()] || soigner(o.titre), technique: soigner(o.technique), dimensions: mesure ? taille.match(new RegExp(n, 'g')).join(' × ') + ' cm' : taille };
 }
 // S'y ajoutent les photos déposées par les artistes et validées par Henri (service à part, lu à chaque visite)
