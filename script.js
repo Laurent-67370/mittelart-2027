@@ -29,16 +29,22 @@ function initDarkMode() {
 document.addEventListener('DOMContentLoaded', initDarkMode);
 
 // Navbar scroll effect
+let hauteurAvant = window.scrollY;
 window.addEventListener('scroll', function() {
     const navbar = document.getElementById('navbar');
     const backToTop = document.getElementById('backToTop');
     
     if (window.scrollY > 100) {
         navbar.classList.add('scrolled');
-        if (backToTop) backToTop.classList.add('visible');
     } else {
         navbar.classList.remove('scrolled');
-        if (backToTop) backToTop.classList.remove('visible');
+    }
+    // La flèche n'apparaît qu'en remontant (ou tout en bas) : en descendant, elle ne cache ni les œuvres ni les boutons
+    const y = window.scrollY, ecart = y - hauteurAvant;
+    if (backToTop && (Math.abs(ecart) > 6 || y <= 100)) {
+        const enBas = y + innerHeight > document.documentElement.scrollHeight - 40;
+        backToTop.classList.toggle('visible', y > 100 && (ecart < 0 || enBas));
+        hauteurAvant = y;
     }
 });
 
@@ -742,7 +748,7 @@ window.addEventListener('hashchange', ouvrirLienArtiste);
 // ========== ŒUVRES : une salle par artiste, depuis oeuvres.json ==========
 // Présentation homogène des textes saisis par les artistes : seul l'affichage change, leur saisie reste intacte.
 // Un titre tout en majuscules perd ses accents et ses noms propres : on les rétablit ici.
-const TITRES = { 'REALITE AMUSANTE': 'Réalité amusante' };
+const TITRES = { 'Evasion': 'Évasion', 'REALITE AMUSANTE': 'Réalité amusante' };
 function soigner(t) {
     t = (t || '').trim().replace(/\s+/g, ' ').replace(/'/g, '’').replace(/’ (?=\p{L})/gu, '’').replace(/(c|s|ch|m)oeur/gi, '$1œur').replace(/oeuvre/g, 'œuvre')
         .replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
