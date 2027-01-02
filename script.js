@@ -756,8 +756,9 @@ function soigner(t) {
     return t.charAt(0).toUpperCase() + t.slice(1);
 }
 function presenter(o) {
-    const d = (o.dimensions || '').match(/^\s*(\d+(?:[.,]\d+)?)\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(?:cms?)?[\s.;]*$/i);
-    return { ...o, titre: TITRES[(o.titre || '').trim()] || soigner(o.titre), technique: soigner(o.technique), dimensions: d ? `${d[1]} × ${d[2]} cm` : (o.dimensions || '').trim() };
+    const taille = (o.dimensions || '').trim(), n = '\\d+(?:[.,]\\d+)?';
+    const mesure = new RegExp(`^${n}(\\s*[x×*]\\s*${n}){1,2}\\s*(cms?)?[\\s.;]*$`, 'i').test(taille);
+    return { ...o, titre: TITRES[(o.titre || '').trim()] || soigner(o.titre), technique: soigner(o.technique), dimensions: mesure ? taille.match(new RegExp(n, 'g')).join(' × ') + ' cm' : taille };
 }
 // S'y ajoutent les photos déposées par les artistes et validées par Henri (service à part, lu à chaque visite)
 const DEPOT = 'https://lhusser.fr/mittelart-photos/';
@@ -770,7 +771,7 @@ Promise.all([fetch('oeuvres.json').then(r => r.json()), deposees]).then(([oeuvre
         for (const nom in depot.phrases) {
             const verso = carteDe(nom)?.querySelector('.verso-specialite'); if (!verso) continue;
             const mot = verso.parentNode.querySelector('.artiste-mot') || verso.parentNode.insertBefore(document.createElement('p'), verso.nextSibling);
-            mot.className = 'artiste-mot'; mot.textContent = `«\u00a0${soigner(depot.phrases[nom])}\u00a0»`;
+            mot.className = 'artiste-mot' + (depot.phrases[nom].length > 75 ? ' long' : ''); mot.textContent = `«\u00a0${soigner(depot.phrases[nom])}\u00a0»`;
         }
     }
     if (!oeuvres.length) return;
